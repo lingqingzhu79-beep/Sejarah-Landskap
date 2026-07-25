@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Pembelajaran Interaktif - Landscap XI DPIB</title>
+<style>
+@import url('https://fontsource.npmcdn.com/@fontsource/inter@5.0.18/index.css');
+@import url('https://fontsource.npmcdn.com/@fontsource/poppins@5.0.14/index.css');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+--primary:#1a6b3c;--primary-light:#2d9254;--primary-dark:#0f4d2a;
+--accent:#4ade80;--accent2:#86efac;--bg:#f0fdf4;--bg2:#dcfce7;
+--card:#ffffff;--text:#1a1a2e;--text2:#4a5568;--shadow:0 4px 24px rgba(0,0,0,0.08);
+--radius:16px;--transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+body{font-family:'Inter','Poppins',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh;}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(26,107,60,0.1);padding:0 2rem;height:70px;display:flex;align-items:center;justify-content:space-between;transition:var(--transition);}
+.nav-logo{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.2rem;color:var(--primary);display:flex;align-items:center;gap:0.5rem;}
+.nav-logo svg{width:32px;height:32px;}
+.nav-links{display:flex;gap:0.25rem;flex-wrap:wrap;align-items:center;}
+.nav-link{padding:0.5rem 1rem;border-radius:50px;font-size:0.85rem;font-weight:600;cursor:pointer;transition:var(--transition);color:var(--text2);text-decoration:none;border:none;background:none;}
+.nav-link:hover,.nav-link.active{background:var(--primary);color:white;}
+.nav-toggle{display:none;cursor:pointer;background:none;border:none;padding:0.5rem;}
+.nav-toggle span{display:block;width:24px;height:2px;background:var(--primary);margin:5px 0;transition:var(--transition);}
+
+/* HERO */
+.hero{margin-top:70px;padding:3rem 2rem 2rem;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 50%,rgba(74,222,128,0.15),transparent 60%);pointer-events:none;}
+.hero h1{font-family:'Poppins',sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;background:linear-gradient(135deg,var(--primary-dark),var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.5rem;}
+.hero .subtitle{font-size:1.1rem;color:var(--text2);margin-bottom:2rem;}
+.hero-img{width:100%;max-width:900px;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:2rem;object-fit:cover;max-height:400px;}
+
+/* SECTIONS */
+.section{display:none;padding:2rem;max-width:1100px;margin:0 auto;animation:fadeUp 0.5s ease;}
+.section.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* CARDS */
+.card{background:var(--card);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow);margin-bottom:1.5rem;border:1px solid rgba(26,107,60,0.08);transition:var(--transition);}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,0.12);}
+.card h2{font-family:'Poppins',sans-serif;color:var(--primary);font-size:1.5rem;margin-bottom:1rem;display:flex;align-items:center;gap:0.75rem;}
+.card h3{color:var(--primary-dark);font-size:1.15rem;margin:1.25rem 0 0.75rem;}
+.card p,.card li{line-height:1.8;color:var(--text2);font-size:0.95rem;}
+.card ul,.card ol{padding-left:1.5rem;margin-bottom:1rem;}
+.card li{margin-bottom:0.5rem;}
+
+/* TOPIC CARDS */
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin:2rem 0;}
+.topic-card{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:white;border-radius:var(--radius);padding:1.5rem;cursor:pointer;transition:var(--transition);position:relative;overflow:hidden;}
+.topic-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(26,107,60,0.3);}
+.topic-card .icon{font-size:2.5rem;margin-bottom:0.75rem;}
+.topic-card h3{font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;}
+.topic-card p{font-size:0.85rem;opacity:0.9;line-height:1.6;}
+
+/* OBJ & USAGE */
+.obj-list,.usage-list{list-style:none;padding:0;}
+.obj-list li,.usage-list li{padding:0.75rem 1rem;margin-bottom:0.5rem;background:var(--bg2);border-radius:12px;display:flex;align-items:flex-start;gap:0.75rem;font-size:0.9rem;line-height:1.7;}
+.obj-list li::before{content:'✓';color:var(--primary);font-weight:800;font-size:1.1rem;flex-shrink:0;}
+.usage-list li::before{content:'→';color:var(--primary);font-weight:800;font-size:1.1rem;flex-shrink:0;}
+
+/* CHAPTER NAV */
+.chapter-nav{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2rem;}
+.chap-btn{padding:0.6rem 1.2rem;border-radius:50px;border:2px solid var(--primary);background:white;color:var(--primary);font-weight:600;cursor:pointer;transition:var(--transition);font-size:0.85rem;}
+.chap-btn:hover,.chap-btn.active{background:var(--primary);color:white;}
+
+/* SUB-NAV */
+.sub-nav{display:flex;gap:0.5rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.sub-btn{padding:0.5rem 1rem;border-radius:10px;border:1px solid rgba(26,107,60,0.2);background:white;color:var(--text2);font-weight:500;cursor:pointer;transition:var(--transition);font-size:0.85rem;}
+.sub-btn:hover,.sub-btn.active{background:var(--accent2);color:var(--primary-dark);border-color:var(--accent);}
+
+/* MATERIAL SECTIONS */
+.mat-section{display:none;animation:fadeUp 0.4s ease;}
+.mat-section.active{display:block;}
+.mat-img{width:100%;border-radius:var(--radius);margin:1.5rem 0;object-fit:cover;max-height:350px;}
+
+/* QUIZ */
+.quiz-container{background:var(--card);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow);border:1px solid rgba(26,107,60,0.08);}
+.quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;}
+.quiz-progress{background:var(--bg2);height:8px;border-radius:10px;overflow:hidden;margin-bottom:1.5rem;}
+.quiz-progress-bar{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:10px;transition:width 0.5s ease;}
+.quiz-info{font-size:0.85rem;color:var(--text2);font-weight:600;}
+.quiz-question{font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:1.25rem;line-height:1.6;}
+.quiz-num{display:inline-block;background:var(--primary);color:white;width:32px;height:32px;border-radius:50%;text-align:center;line-height:32px;font-size:0.85rem;font-weight:700;margin-right:0.75rem;}
+.quiz-options{display:flex;flex-direction:column;gap:0.75rem;}
+.quiz-option{padding:1rem 1.25rem;border:2px solid rgba(26,107,60,0.12);border-radius:12px;cursor:pointer;transition:var(--transition);font-size:0.95rem;display:flex;align-items:center;gap:0.75rem;}
+.quiz-option:hover{border-color:var(--primary);background:var(--bg2);}
+.quiz-option.selected{border-color:var(--primary);background:var(--bg2);font-weight:600;}
+.quiz-option.correct{border-color:#10b981;background:#d1fae5;color:#065f46;}
+.quiz-option.wrong{border-color:#ef4444;background:#fee2e2;color:#991b1b;}
+.quiz-option .opt-letter{width:28px;height:28px;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;flex-shrink:0;}
+.quiz-option.selected .opt-letter{background:var(--primary);color:white;}
+.quiz-nav{display:flex;justify-content:space-between;margin-top:1.5rem;gap:1rem;flex-wrap:wrap;}
+.btn{padding:0.75rem 1.5rem;border-radius:50px;border:none;font-weight:600;cursor:pointer;transition:var(--transition);font-size:0.9rem;display:inline-flex;align-items:center;gap:0.5rem;}
+.btn-primary{background:var(--primary);color:white;}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px);}
+.btn-secondary{background:var(--bg2);color:var(--primary);}
+.btn-secondary:hover{background:var(--accent2);}
+.btn-success{background:#10b981;color:white;}
+.btn-success:hover{background:#059669;}
+.btn-danger{background:#ef4444;color:white;}
+.btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+
+/* FORM */
+.form-group{margin-bottom:1.25rem;}
+.form-group label{display:block;font-weight:600;margin-bottom:0.5rem;color:var(--text);font-size:0.9rem;}
+.form-group input{width:100%;padding:0.75rem 1rem;border:2px solid rgba(26,107,60,0.15);border-radius:12px;font-size:0.95rem;transition:var(--transition);font-family:inherit;}
+.form-group input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,107,60,0.1);}
+
+/* RESULTS */
+.result-box{text-align:center;padding:2rem;}
+.result-score{font-size:3rem;font-weight:800;color:var(--primary);font-family:'Poppins',sans-serif;}
+.result-badge{display:inline-block;padding:0.5rem 1.5rem;border-radius:50px;font-weight:700;font-size:1rem;margin:1rem 0;}
+.badge-excellent{background:#d1fae5;color:#065f46;}
+.badge-good{background:#dbeafe;color:#1e40af;}
+.badge-average{background:#fef3c7;color:#92400e;}
+.badge-poor{background:#fee2e2;color:#991b1b;}
+.result-details{text-align:left;margin-top:1.5rem;}
+.result-row{display:flex;justify-content:space-between;padding:0.75rem 0;border-bottom:1px solid rgba(0,0,0,0.06);font-size:0.95rem;}
+.result-row:last-child{border:none;}
+
+/* PEMBAHASAN */
+.pembahasan-item{background:var(--bg);border-radius:12px;padding:1.25rem;margin-bottom:1rem;border-left:4px solid var(--primary);}
+.pembahasan-item.correct-item{border-left-color:#10b981;}
+.pembahasan-item.wrong-item{border-left-color:#ef4444;}
+.pembahasan-q{font-weight:700;margin-bottom:0.5rem;font-size:0.95rem;}
+.pembahasan-a{font-size:0.9rem;color:var(--text2);line-height:1.6;}
+.pembahasan-a span{font-weight:600;color:var(--primary);}
+
+/* CONCLUSION */
+.conclusion-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.5rem 0;}
+.conclusion-card{background:linear-gradient(135deg,var(--bg2),white);border-radius:var(--radius);padding:1.25rem;border:1px solid rgba(26,107,60,0.1);}
+.conclusion-card h4{color:var(--primary);font-size:0.95rem;margin-bottom:0.5rem;}
+.conclusion-card p{font-size:0.85rem;color:var(--text2);line-height:1.6;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.navbar{padding:0 1rem;}
+.nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:white;padding:1rem;flex-direction:column;border-bottom:1px solid rgba(26,107,60,0.1);box-shadow:var(--shadow);}
+.nav-links.open{display:flex;}
+.nav-toggle{display:block;}
+.hero{padding:2rem 1rem 1.5rem;}
+.section{padding:1.5rem 1rem;}
+.card{padding:1.5rem;}
+.topic-grid{grid-template-columns:1fr;}
+.quiz-nav{flex-direction:column;}
+.btn{width:100%;justify-content:center;}
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--primary-light);border-radius:10px;}
+
+/* ANIMATIONS */
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+.pulse{animation:pulse 2s infinite;}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px);}to{opacity:1;transform:translateX(0);}}
+.slide-in{animation:slideIn 0.4s ease;}
+
+/* TAB CONTENT */
+.tab-content{display:none;}
+.tab-content.active{display:block;animation:fadeUp 0.3s ease;}
+
+/* INFO BOX */
+.info-box{background:linear-gradient(135deg,#dbeafe,#eff6ff);border:1px solid #93c5fd;border-radius:12px;padding:1.25rem;margin:1rem 0;}
+.info-box.warning{background:linear-gradient(135deg,#fef3c7,#fffbeb);border-color:#fcd34d;}
+.info-box.success{background:linear-gradient(135deg,#d1fae5,#ecfdf5);border-color:#6ee7b7;}
+.info-box h4{font-size:0.95rem;margin-bottom:0.5rem;color:#1e40af;}
+.info-box.warning h4{color:#92400e;}
+.info-box.success h4{color:#065f46;}
+.info-box p{font-size:0.85rem;color:#374151;line-height:1.6;}
+
+/* FOOTER */
+.footer{text-align:center;padding:2rem;color:var(--text2);font-size:0.85rem;margin-top:2rem;border-top:1px solid rgba(26,107,60,0.1);}
+
+/* BACK BUTTON */
+.back-btn{display:inline-flex;align-items:center;gap:0.5rem;color:var(--primary);font-weight:600;cursor:pointer;margin-bottom:1.5rem;font-size:0.9rem;padding:0.5rem 1rem;border-radius:10px;transition:var(--transition);background:none;border:none;}
+.back-btn:hover{background:var(--bg2);}
+
+/* LOADING */
+.loading{text-align:center;padding:3rem;}
+.spinner{width:40px;height:40px;border:4px solid var(--bg2);border-top-color:var(--primary);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 1rem;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* CONFIRMATION */
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:2000;display:none;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.show{display:flex;}
+.modal{background:white;border-radius:var(--radius);padding:2rem;max-width:500px;width:100%;text-align:center;animation:fadeUp 0.3s ease;}
+.modal h3{font-family:'Poppins',sans-serif;color:var(--primary);margin-bottom:1rem;}
+.modal p{color:var(--text2);margin-bottom:1.5rem;font-size:0.95rem;line-height:1.6;}
+.modal-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<div class="nav-logo">
+<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" fill="#1a6b3c"/><path d="M16 6c-2 4-6 8-6 14a6 6 0 0012 0c0-6-4-10-6-14z" fill="#4ade80"/><path d="M16 12c-1.5 2-4 4-4 8a4 4 0 008 0c0-4-2.5-6-4-8z" fill="#86efac"/></svg>
+Landscap XI DPIB
+</div>
+<button class="nav-toggle" onclick="toggleNav()">
+<span></span><span></span><span></span>
+</button>
+<div class="nav-links" id="navLinks">
+<button class="nav-link active" onclick="showPage('beranda')">🏠 Beranda</button>
+<button class="nav-link" onclick="showPage('materi')">📖 Materi</button>
+<button class="nav-link" onclick="showPage('kesimpulan')"> Kesimpulan</button>
+<button class="nav-link" onclick="showPage('latihan')">️ Latihan Soal</button>
+</div>
+</nav>
+
+<!-- BERANDA -->
+<div class="section active" id="page-beranda">
+<div class="hero">
+<h1>Media Pembelajaran Interaktif<br>Landscap XI DPIB</h1>
+<p class="subtitle">Sejarah Lanskap Nusantara & Dunia — Edisi 2026</p>
+<img src="https://image.qwenlm.ai/public_source/362f5e98-3850-4bb3-a220-5c03afb7613b/1b65696cf-da89-4196-a3ac-4bd2f8df477d.png" alt="Hero" class="hero-img">
+</div>
+
+<div class="card">
+<h2>📋 Topik Pembelajaran</h2>
+<div class="topic-grid">
+<div class="topic-card" onclick="showPage('materi');showChapter('bab1');">
+<div class="icon">🏛️</div>
+<h3>Bab 1 — Lanskap Indonesia</h3>
+<p>Dari Kosmologi Nusantara hingga Tropis Modern: Subak, Candi, Taman Sari, Kebun Raya Bogor, hingga lanskap kontemporer.</p>
+</div>
+<div class="topic-card" onclick="showPage('materi');showChapter('bab2');">
+<div class="icon">🏰</div>
+<h3>Bab 2 — Lanskap Eropa</h3>
+<p>Estetika, Geometri, dan Romantisme: Yunani-Romawi, Hortus Conclusus, Renaisans, Barok, hingga English Landscape Garden.</p>
+</div>
+<div class="topic-card" onclick="showPage('materi');showChapter('bab3');">
+<div class="icon">🏮</div>
+<h3>Bab 3 — Lanskap Cina</h3>
+<p>Mikrokosmos dan Harmoni Spiritual: Taoisme, Feng Shui, Taman Kekaisaran, Scholar Gardens Suzhou, dan Jiejing.</p>
+</div>
+<div class="topic-card" onclick="showPage('materi');showChapter('bab4');">
+<div class="icon">️</div>
+<h3>Bab 4 — Lanskap Jepang</h3>
+<p>Abstraksi, Simbolisme, dan Wabi-Sabi: Shinto, Karesansui, Roji, Kaiyu-shiki-teien, dan konsep Ma.</p>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>🎯 Tujuan Pembelajaran</h2>
+<p style="margin-bottom:1rem;color:var(--text2);">Setelah kegiatan pembelajaran ini, diharapkan siswa dapat:</p>
+<ul class="obj-list">
+<li>Memahami evolusi sejarah lanskap di Indonesia dari era pra-kolonial hingga kontemporer, termasuk pengaruh kosmologi Nusantara, Hindu-Buddha, Islam, kolonial Belanda, dan nasionalisme.</li>
+<li>Menganalisis perbedaan pendekatan desain lanskap antara budaya Nusantara, Eropa, Cina, dan Jepang.</li>
+<li>Mengidentifikasi karakteristik utama gaya lanskap Eropa: Renaisans, Barok, dan English Landscape Garden.</li>
+<li>Menjelaskan prinsip filosofis lanskap Cina: Taoisme, Feng Shui, Jiejing (Borrowed Scenery), dan penggunaan Batu Taihu.</li>
+<li>Mendeskripsikan konsep lanskap Jepang: Karesansui, Roji, Wabi-Sabi, Ma, Miegakure, dan Shakkei.</li>
+<li>Menghargai kearifan lokal Nusantara seperti Subak Bali, Tri Hita Karana, dan zonasi sakral masyarakat Baduy.</li>
+<li>Mengaplikasikan pengetahuan sejarah lanskap dalam perancangan tapak yang berkelanjutan dan kontekstual.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>📚 Cara Penggunaan</h2>
+<ul class="usage-list">
+<li><strong>Beranda:</strong> Lihat topik, tujuan pembelajaran, dan panduan penggunaan media.</li>
+<li><strong>Materi:</strong> Pilih bab (1-4) lalu baca materi dengan lengkap. Setiap bab memiliki sub-bab yang bisa dipilih.</li>
+<li><strong>Kesimpulan:</strong> Ringkasan perbandingan keempat tradisi lanskap dunia.</li>
+<li><strong>Latihan Soal:</strong> Pilih latihan per bab atau latihan akhir. Isi nama dan kelas, kemudian kerjakan soal.</li>
+<li><strong>Soal:</strong> Setiap latihan menampilkan 20 soal acak dari bank soal. Satu soal per halaman.</li>
+<li><strong>Hasil:</strong> Setelah selesai, nilai dan pembahasan soal akan ditampilkan.</li>
+<li><strong>Kirim Nilai:</strong> Klik tombol kirim nilai untuk menyimpan ke spreadsheet.</li>
+<li><strong>Ulangi:</strong> Tekan "Coba Lagi" untuk mengulang dengan soal acak yang berbeda.</li>
+</ul>
+<div class="info-box warning" style="margin-top:1rem;">
+<h4>⚠️ Penting!</h4>
+<p>Soal dan pilihan jawaban akan diacak setiap kali Anda memulai latihan baru. Pastikan membaca materi dengan teliti sebelum mengerjakan latihan soal.</p>
+</div>
+</div>
+
+<div class="footer">© 2026 Media Pembelajaran Landscap XI DPIB — Dibuat untuk Kegiatan Belajar Mengajar</div>
+</div>
+
+<!-- MATERI -->
+<div class="section" id="page-materi">
+<button class="back-btn" onclick="showPage('beranda')">← Kembali ke Beranda</button>
+<h1 style="font-family:'Poppins';color:var(--primary);font-size:1.8rem;margin-bottom:1.5rem;"> Materi Pembelajaran</h1>
+<div class="chapter-nav">
+<button class="chap-btn active" onclick="showChapter('bab1')">Bab 1 — Indonesia</button>
+<button class="chap-btn" onclick="showChapter('bab2')">Bab 2 — Eropa</button>
+<button class="chap-btn" onclick="showChapter('bab3')">Bab 3 — Cina</button>
+<button class="chap-btn" onclick="showChapter('bab4')">Bab 4 — Jepang</button>
+</div>
+
+<!-- BAB 1 -->
+<div class="mat-section active" id="bab1">
+<div class="sub-nav">
+<button class="sub-btn active" onclick="showSub('b1s1')">Pendahuluan</button>
+<button class="sub-btn" onclick="showSub('b1s2')">Lanskap Vernakular</button>
+<button class="sub-btn" onclick="showSub('b1s3')">Era Hindu-Buddha</button>
+<button class="sub-btn" onclick="showSub('b1s4')">Era Islam</button>
+<button class="sub-btn" onclick="showSub('b1s5')">Era Kolonial</button>
+<button class="sub-btn" onclick="showSub('b1s6')">Era Kontemporer</button>
+</div>
+
+<div class="tab-content active" id="b1s1">
+<img src="https://image.qwenlm.ai/public_source/362f5e98-3850-4bb3-a220-5c03afb7613b/1163b476e-414c-4940-b1d9-0ea7150467c2.png" alt="Indonesia Landscape" class="mat-img">
+<div class="card">
+<h2>🏛️ Sejarah Lanskap di Indonesia</h2>
+<h3>Pendahuluan</h3>
+<p>Sejarah lanskap di Indonesia sangat unik karena merupakan peleburan antara kepercayaan lokal (animisme/dinamisme), pengaruh agama Hindu-Buddha, masuknya Islam, masa kolonialisme Eropa, hingga adaptasi modern. Indonesia memiliki tradisi lanskap yang kaya, mulai dari kosmologi sakral Nusantara hingga taman tropis modern yang diakui dunia.</p>
+<div class="info-box">
+<h4>💡 Tahukah Kamu?</h4>
+<p>Indonesia memiliki lebih dari 17.000 pulau dengan keanekaragaman lanskap yang luar biasa — dari terasering Bali, hutan hujan Kalimantan, hingga savana Nusa Tenggara. Setiap wilayah mengembangkan pendekatan penataan ruang yang unik.</p>
+</div>
+<p>Sejarah lanskap Indonesia dapat dibagi menjadi lima fase utama yang mencerminkan evolusi budaya, politik, dan ekologi di Nusantara.</p>
+</div>
+</div>
+
+<div class="tab-content" id="b1s2">
+<div class="card">
+<h2>🌾 1. Lanskap Vernakular: Kearifan Lokal dan Kosmologi Alam</h2>
+<p>Jauh sebelum arsitek lanskap modern lahir, masyarakat adat Nusantara telah menerapkan ilmu penataan ruang yang sangat canggih dan berbasis ekologi.</p>
+<h3>Konsep Tri Hita Karana (Subak, Bali)</h3>
+<p>Subak bukanlah sekadar saluran air untuk sawah, melainkan sebuah sistem manajemen lanskap demokratis dan spiritual. Terdapat pembagian ruang yang jelas antara:</p>
+<ul>
+<li><strong>Area Suci:</strong> Pura dan tempat ibadah</li>
+<li><strong>Area Manusia:</strong> Permukiman dan aktivitas sosial</li>
+<li><strong>Area Alam:</strong> Hutan dan sumber air di hulu</li>
+</ul>
+<p>Sistem teraseringnya dirancang untuk mencegah erosi dan mengoptimalkan distribusi air secara gravitasi tanpa merusak kontur asli bumi. Ini adalah salah satu mahakarya lanskap vernakular tertua di dunia.</p>
+<h3>Zonasi Sakral Masyarakat Baduy</h3>
+<p>Suku Baduy di Banten membagi wilayah mereka berdasarkan tingkat kesucian:</p>
+<ul>
+<li><strong>Baduy Dalam:</strong> Area paling suci, aturan ketat, tidak boleh mengubah kontur tanah</li>
+<li><strong>Baduy Luar:</strong> Area transisi dengan aturan lebih longgar</li>
+</ul>
+<p>Hutan larangan (hutan titipan) dijaga ketat di area hulu sebagai daerah resapan air. Rumah-rumah tidak boleh mengubah kontur tanah — tiang rumah disesuaikan dengan kemiringan tanah menggunakan batu penyangga, tanpa penggalian.</p>
+<div class="info-box success">
+<h4>🌿 Kearifan Lokal</h4>
+<p>Subak Bali diakui UNESCO sebagai Warisan Budaya Tak Benda pada 2012, membuktikan betapa canggihnya sistem lanskap vernakular Nusantara.</p>
+</div>
+</div>
+</div>
+
+<div class="tab-content" id="b1s3">
+<div class="card">
+<h2>️ 2. Era Hindu-Buddha: Gunung Kosmis dan Rekayasa Air</h2>
+<p>Masuknya pengaruh India membawa konsep tata ruang makrokosmos ke dalam lanskap pulau Jawa dan Sumatra.</p>
+<h3>Lanskap Mandala (Borobudur)</h3>
+<p>Candi dibangun bukan sebagai bangunan tertutup, melainkan sebuah lanskap vertikal (punden berundak) yang melambangkan <strong>Gunung Meru</strong> (pusat alam semesta). Posisinya dikelilingi oleh pegunungan kembar (Sindoro-Sumbing dan Merbabu-Merapi), menjadikannya poros kosmis yang menyatu dengan topografi sekitarnya.</p>
+<h3>Petirtaan (Taman Air Suci)</h3>
+<p>Rekayasa hidrologi sangat maju pada era ini. Contohnya:</p>
+<ul>
+<li><strong>Petirtaan Jolotundo:</strong> Di lereng Gunung Penanggungan, Jawa Timur</li>
+<li><strong>Tirta Empul:</strong> Di Bali, kolam berundak untuk penyucian spiritual</li>
+</ul>
+<p>Air dialirkan dari mata air pegunungan melalui struktur batu yang presisi, menciptakan kolam-kolam berundak yang berfungsi untuk penyucian spiritual sekaligus manajemen irigasi.</p>
+<h3>Konsep Punden Berundak</h3>
+<p>Sebelum Hindu-Buddha, masyarakat Nusantara sudah mengenal konsep punden berundak — struktur bertingkat yang dianggap sebagai tempat bersemayamnya roh nenek moyang. Gunung dianggap sakral, sementara laut adalah dunia bawah.</p>
+</div>
+</div>
+
+<div class="tab-content" id="b1s4">
+<div class="card">
+<h2>☪️ 3. Era Kesultanan Islam: Simbolisme Sufistik dan Pertahanan</h2>
+<p>Ketika Islam masuk, lanskap kerajaan mulai beradaptasi, menggabungkan kosmologi Hindu-Jawa dengan filosofi tasawuf (sufisme) Islam.</p>
+<h3>Taman Sari, Yogyakarta</h3>
+<p>Dibangun pada pertengahan abad ke-18, ini adalah mahakarya lanskap Kesultanan. Berfungsi sebagai:</p>
+<ul>
+<li><strong>Area Pertahanan:</strong> Benteng dan parit</li>
+<li><strong>Tempat Rekreasi:</strong> Kolam dan taman air sultan</li>
+<li><strong>Jalur Evakuasi:</strong> Terowongan rahasia</li>
+</ul>
+<p>Kolam-kolamnya melambangkan laut dan penyucian jiwa. Taman Sari memiliki makna filosofis sufistik mengenai perjalanan jiwa menuju Tuhan.</p>
+<h3>Gua Sunyaragi, Cirebon</h3>
+<p>Taman air dari batu karang yang dirancang seperti gua-gua pertapaan. Lanskap ini sangat asimetris dan organik, melambangkan konsep <em>fana</em> (ketidakkekalan) dalam perjalanan spiritual menuju Tuhan.</p>
+<div class="info-box">
+<h4>🏰 Fun Fact</h4>
+<p>Taman Sari memiliki sistem saluran air bawah tanah yang canggih, menunjukkan kemampuan rekayasa hidrologi yang luar biasa pada masa Kesultanan Yogyakarta.</p>
+</div>
+</div>
+</div>
+
+<div class="tab-content" id="b1s5">
+<div class="card">
+<h2>🇳🇱 4. Era Kolonial Belanda: Aklimatisasi Botani dan Garden City</h2>
+<p>Pemerintah Hindia Belanda membawa rasionalitas sains dan konsep tata kota Eropa, namun harus berkompromi dengan iklim tropis Nusantara yang panas, lembap, dan basah.</p>
+<h3>Kebun Raya Bogor (1817)</h3>
+<p>Didirikan oleh <strong>Profesor Caspar Georg Carl Reinwardt</strong>. Awalnya berakar dari gaya lanskap Inggris (English Landscape Garden) yang mengedepankan padang rumput dan danau buatan, namun diisi dengan koleksi botani tropis. Ini menjadi pusat penelitian aklimatisasi tanaman ekonomi seperti kina, karet, dan sawit.</p>
+<h3>Konsep Indische Empire dan Garden City</h3>
+<p>Arsitek seperti <strong>Thomas Karsten</strong> merancang tata kota (Menteng di Jakarta, Ijen Boulevard di Malang) dengan mengadaptasi konsep Garden City dari Eropa. Mereka mendesain:</p>
+<ul>
+<li>Jalan-jalan lebar yang dinaungi pohon trembesi atau kenari</li>
+<li>Taman-taman kota sebagai paru-paru lingkungan</li>
+<li>Perencanaan yang mempertimbangkan kontur tanah dan boulevard teduh</li>
+</ul>
+<p>Orang Belanda juga membangun vila dengan pekarangan luas, pohon-pohon peneduh besar (trembesi dan beringin), dan beranda terbuka untuk beradaptasi dengan iklim tropis.</p>
+</div>
+</div>
+
+<div class="tab-content" id="b1s6">
+<div class="card">
+<h2>🇮🇩 5. Era Pasca-Kemerdekaan hingga Kontemporer</h2>
+<h3>Lanskap Monumental (Era Soekarno)</h3>
+<p>Desain ruang terbuka berskala raksasa diciptakan untuk membentuk identitas nasional:</p>
+<ul>
+<li><strong>Monumen Nasional (Monas)</strong> — simbol persatuan bangsa</li>
+<li><strong>Bundaran HI</strong> — pusat kota modern</li>
+<li><strong>Gelora Bung Karno</strong> — kebanggaan nasional</li>
+</ul>
+<p>Pohon-pohon nusantara ditanam dengan orientasi poros geometri yang tegas.</p>
+<h3>Taman Tropis Modern (Bali Garden)</h3>
+<p>Di akhir abad ke-20, arsitek lanskap (termasuk <strong>Made Wijaya</strong>) memperkenalkan kembali keindahan tanaman tropis lokal (pisang-pisangan, palem, heliconia) yang dipadukan dengan material batu alam kasar dan patung tradisional. Gaya "Taman Bali" dipopulerkan ke seluruh dunia.</p>
+<h3>Era Ekologis Perkotaan</h3>
+<p>Saat ini, fokus lanskap Indonesia bergeser ke arah infrastruktur hijau:</p>
+<ul>
+<li>Taman polder untuk mitigasi banjir</li>
+<li>Hutan kota dan ruang terbuka hijau perkotaan</li>
+<li>Sistem rain garden (taman tadah hujan)</li>
+<li>Arsitektur berkelanjutan di Jakarta dan IKN (Ibu Kota Nusantara)</li>
+</ul>
+<div class="info-box success">
+<h4>🌍 Masa Depan</h4>
+<p>IKN (Ibu Kota Nusantara) dirancang dengan konsep forest city, di mana 65% area akan berupa ruang terbuka hijau — melanjutkan tradisi lanskap berkelanjutan Nusantara.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- BAB 2 -->
+<div class="mat-section" id="bab2">
+<div class="sub-nav">
+<button class="sub-btn active" onclick="showSub('b2s1')">Pendahuluan</button>
+<button class="sub-btn" onclick="showSub('b2s2')">Era Klasik</button>
+<button class="sub-btn" onclick="showSub('b2s3')">Abad Pertengahan</button>
+<button class="sub-btn" onclick="showSub('b2s4')">Renaisans</button>
+<button class="sub-btn" onclick="showSub('b2s5')">Barok</button>
+<button class="sub-btn" onclick="showSub('b2s6')">Romantik & Modern</button>
+</div>
+
+<div class="tab-content active" id="b2s1">
+<img src="https://image.qwenlm.ai/public_source/362f5e98-3850-4bb3-a220-5c03afb7613b/14bcacb91-21b3-4de5-9ea4-8a8352ecdb1a.png" alt="European Landscape" class="mat-img">
+<div class="card">
+<h2>🏰 Sejarah Lanskap di Eropa</h2>
+<h3>Pendahuluan</h3>
+<p>Sejarah lanskap Eropa adalah pendulum yang berayun antara dominasi manusia atas alam (geometri ketat) dan apresiasi romantis terhadap alam liar (naturalisme). Berbeda dengan pendekatan Nusantara yang lebih organik dan spiritual, sejarah lanskap Eropa adalah demonstrasi kuat dari penguasaan manusia atas alam melalui perhitungan matematis, geometri, dan rekayasa hidrologi.</p>
+<div class="info-box">
+<h4>🌍 Perspektif</h4>
+<p>Sedangkan lanskap Nusantara menyatu dengan alam, lanskap Eropa secara historis berusaha menaklukkan dan mengontrol alam — sebuah perbedaan filosofis yang sangat mendasar.</p>
+</div>
+</div>
+</div>
+
+<div class="tab-content" id="b2s2">
+<div class="card">
+<h2>🏛️ 1. Era Klasik (Yunani & Romawi): Rasionalitas dan Rekayasa Awal</h2>
+<h3>Yunani Kuno (Harmoni Topografis)</h3>
+<p>Orang Yunani tidak memaksakan bentuk bangunan pada alam. Kuil-kuil, amfiteater, dan ruang publik (agora) dimodelkan dengan menyesuaikan kontur alami perbukitan. Mereka memanfaatkan:</p>
+<ul>
+<li><strong>Genius Loci:</strong> Roh tempat — kuil diselaraskan dengan kontur bukit dan tebing</li>
+<li><strong>Hutan Sakral:</strong> Sacred groves sebagai tempat suci</li>
+<li><strong>Akustik Alami:</strong> Lanskap cekung untuk teater terbuka berskala besar</li>
+</ul>
+<h3>Romawi Kuno (Infrastruktur dan Peristyle)</h3>
+<p>Bangsa Romawi adalah insinyur sipil yang ulung. Lanskap mereka sangat bergantung pada:</p>
+<ul>
+<li><strong>Akuaduk:</strong> Saluran air raksasa yang mengalirkan air dari pegunungan ke taman-taman vila</li>
+<li><strong>Peristyle:</strong> Taman halaman dalam berbentuk persegi panjang yang dikelilingi deretan pilar (colonnade)</li>
+<li><strong>Villa Rustica:</strong> Perkebunan luas dengan terasering dan saluran air</li>
+</ul>
+</div>
+</div>
+
+<div class="tab-content" id="b2s3">
+<div class="card">
+<h2> 2. Abad Pertengahan: Fungsionalitas dan Ruang Tertutup</h2>
+<p>Runtuhnya Kekaisaran Romawi membuat Eropa masuk ke fase di mana alam dianggap liar dan berbahaya.</p>
+<h3>Hortus Conclusus (Taman Tertutup)</h3>
+<p>Lanskap didesain sangat defensif. Taman-taman berukuran kecil, berbentuk kotak-kotak geometris yang sangat fungsional (untuk tanaman obat dan pangan), dan sepenuhnya dikelilingi oleh tembok tinggi berbatu.</p>
+<ul>
+<li>Berada di dalam tembok biara atau kastel (enclosed gardens)</li>
+<li>Fungsi utilitarian: tanaman obat, sayuran, dan buah</li>
+<li>Filosofis: melambangkan Taman Eden yang terlindung dari dunia luar</li>
+<li>Tidak ada koneksi visual dengan pemandangan di luarnya</li>
+</ul>
+</div>
+</div>
+
+<div class="tab-content" id="b2s4">
+<div class="card">
+<h2> 3. Renaisans Italia (Abad 15–16): Terasering dan Manipulasi Hidrolika</h2>
+<p>Ini adalah titik balik revolusioner. Lanskap mulai dirancang dengan perhitungan proporsi visual dan rekayasa mekanika yang kompleks.</p>
+<h3>Geometri dan Perspektif</h3>
+<p>Tatanan ruang mulai digambar dengan presisi matematis, menerapkan prinsip perspektif satu titik hilang (visual aksis) yang menghubungkan bangunan vila dengan lanskap sekitarnya.</p>
+<h3>Terasering dan Dinding Penahan Tanah</h3>
+<p>Karena topografi Italia didominasi perbukitan, para perancang harus membuat model lahan berundak (terasering) yang masif. Hal ini membutuhkan perhitungan struktur dinding penahan tanah (retaining wall) yang kuat.</p>
+<h3>Mekanika Air Mancur</h3>
+<p>Taman seperti <strong>Villa d'Este</strong> memamerkan kejeniusan rekayasa hidrologi gravitasi. Tanpa pompa listrik, mereka menghitung elevasi dan tekanan air untuk menciptakan ratusan air mancur, jeram buatan, dan bahkan <strong>organ air</strong> yang bisa menghasilkan nada musik berkat tekanan hidrolik.</p>
+<div class="info-box success">
+<h4>🏆 Mahakarya</h4>
+<p>Villa d'Este di Tivoli, Italia, memiliki lebih dari 500 air mancur dan merupakan salah satu contoh terbaik rekayasa hidrologi Renaisans. Taman ini ditetapkan sebagai Situs Warisan Dunia UNESCO.</p>
+</div>
+</div>
+</div>
+
+<div class="tab-content" id="b2s5">
+<div class="card">
+<h2>👑 4. Barok Prancis (Abad 17): Skala Monumental dan Ilusi Optik</h2>
+<p>Era Barok adalah masa di mana alam sepenuhnya ditundukkan oleh rasionalitas dan kekuatan absolut manusia.</p>
+<h3>Jardin à la Française</h3>
+<p>Dipelopori oleh <strong>André Le Nôtre</strong> dalam merancang Istana Versailles. Skala proyek ini luar biasa besar, membutuhkan proses <em>cut and fill</em> (galian dan timbunan tanah) dalam volume raksasa untuk meratakan lahan, hingga mengubah aliran sungai.</p>
+<h3>Presisi Aksis Utama</h3>
+<p>Desain sangat bergantung pada poros utama (aksis) lurus yang membentang menembus cakrawala. Lahan dibagi menjadi:</p>
+<ul>
+<li><strong>Parter:</strong> Pola sulur geometris yang rumit menyerupai karpet</li>
+<li><strong>Kanal Air:</strong> Berbentuk simetris sempurna</li>
+<li><strong>Jalan Poros:</strong> Aksis utama yang seolah membentang hingga ke cakrawala</li>
+</ul>
+<h3>Ilusi Optik (Trompe l'oeil)</h3>
+<p>Lanskap dimodelkan dengan perhitungan distorsi visual. Kolam dan jalan setapak yang berada lebih jauh ukurannya dibuat lebih lebar dan lebih panjang, sehingga dari istana, taman terlihat tidak berujung.</p>
+</div>
+</div>
+
+<div class="tab-content" id="b2s6">
+<div class="card">
+<h2> 5. Era Romantik Inggris (Abad 18) & Modern</h2>
+<h3>English Landscape Garden</h3>
+<p>Sebagai reaksi terhadap kekakuan geometris Prancis, muncullah English Landscape Garden. Tokoh seperti <strong>Lancelot 'Capability' Brown</strong> mendesain taman agar terlihat seperti alam liar, padahal semuanya direkayasa.</p>
+<ul>
+<li><strong>Naturalisme Buatan:</strong> Pemodelan kontur (grading) halus untuk menciptakan rolling hills</li>
+<li><strong>Danau Berkelok:</strong> Tidak simetris, meniru alam</li>
+<li><strong>Ha-ha Wall:</strong> Dinding penahan tanah di dalam parit tersembunyi — mencegah hewan ternak masuk tanpa menghalangi pemandangan</li>
+</ul>
+<h3>Abad 19 hingga Modern</h3>
+<p>Revolusi Industri memunculkan kebutuhan akan Taman Publik untuk mengatasi polusi. <strong>Birkenhead Park</strong> di Inggris menginspirasi <strong>Central Park</strong> di New York. Saat ini, lanskap Eropa berfokus pada:</p>
+<ul>
+<li>Ekologi dan keberlanjutan</li>
+<li>Post-industrial park (mengubah bekas pabrik menjadi taman)</li>
+<li>Infrastruktur hijau</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- BAB 3 -->
+<div class="mat-section" id="bab3">
+<div class="sub-nav">
+<button class="sub-btn active" onclick="showSub('b3s1')">Pendahuluan</button>
+<button class="sub-btn" onclick="showSub('b3s2')">Fondasi Filosofis</button>
+<button class="sub-btn" onclick="showSub('b3s3')">Taman Kekaisaran</button>
+<button class="sub-btn" onclick="showSub('b3s4')">Taman Sarjana</button>
+<button class="sub-btn" onclick="showSub('b3s5')">Teknik Tata Ruang</button>
+</div>
+
+<div class="tab-content active" id="b3s1">
+<img src="https://image.qwenlm.ai/public_source/362f5e98-3850-4bb3-a220-5c03afb7613b/15a361da9-c048-49f2-96d4-af0377865e95.png" alt="Chinese Landscape" class="mat-img">
+<div class="card">
+<h2>🏮 Sejarah Lanskap di Cina</h2>
+<h3>Pendahuluan</h3>
+<p>Lanskap Cina adalah salah satu tradisi tertua yang paling tidak terputus di dunia (lebih dari 3.000 tahun). Esensinya bukan menaklukkan alam, melainkan meniru dan menyatu dengan ritme kosmis alam.</p>
+<p>Paradigma tata ruang yang sama sekali berbeda dari Eropa. Jika Eropa berusaha menaklukkan alam dengan garis lurus dan geometri ketat, arsitektur lanskap Cina justru berusaha meniru, menghormati, dan melebur ke dalam esensi alam yang tidak beraturan.</p>
+</div>
+</div>
+
+<div class="tab-content" id="b3s2">
+<div class="card">
+<h2>️ 1. Fondasi Filosofis: Keseimbangan Kosmis</h2>
+<p>Perencanaan tapak di Cina tidak pernah lepas dari tiga pilar filosofi utama:</p>
+<h3>Taoisme (Taoism)</h3>
+<p>Mengajarkan manusia untuk hidup selaras dengan <strong>Dao</strong> (jalan alam). Prinsip utamanya adalah <strong>Yin dan Yang</strong> — keseimbangan antara unsur-unsur berlawanan:</p>
+<ul>
+<li><strong>Air (Yin):</strong> Lembut, dinamis, mengalir, horizontal</li>
+<li><strong>Batu/Gunung (Yang):</strong> Keras, statis, vertikal</li>
+</ul>
+<h3>Feng Shui</h3>
+<p>Ilmu geomansi kuno yang secara harfiah berarti "Angin dan Air". Ini adalah metode <em>site analysis</em> paling awal. Tujuannya adalah memastikan sirkulasi <strong>Qi</strong> (energi kehidupan) yang baik dengan cara:</p>
+<ul>
+<li>Memposisikan bangunan terlindung oleh gunung/bukit di bagian utara (menahan angin dingin)</li>
+<li>Menghadap air di bagian selatan</li>
+</ul>
+<h3>Konfusianisme</h3>
+<p>Memberikan struktur sosial dan hierarki pada elemen buatan manusia (paviliun, dinding, jembatan) yang diletakkan di dalam taman.</p>
+</div>
+</div>
+
+<div class="tab-content" id="b3s3">
+<div class="card">
+<h2>🏯 2. Taman Kekaisaran (Imperial Gardens): Skala Masif dan Mitologi</h2>
+<p>Taman kekaisaran dibangun di kawasan utara (Beijing dan Chengde) dengan area seluas ratusan hingga ribuan hektar.</p>
+<h3>Fungsi dan Desain</h3>
+<ul>
+<li>Tempat pelarian kaisar dari urusan politik dan panasnya ibu kota</li>
+<li>Skala monumental: penggalian danau buatan raksasa dan penumpukan tanah galian menjadi bukit buatan</li>
+</ul>
+<h3>Mitologi Tiga Pulau Dewa</h3>
+<p>Kaisar-kaisar Cina terobsesi dengan keabadian. Formasi lanskap kekaisaran selalu menampilkan <strong>satu danau besar dengan tiga pulau di tengahnya</strong>, merepresentasikan <strong>Gunung Penglai</strong> — pulau mistis tempat tinggal para dewa (Delapan Dewa/Baxian) dalam mitologi Daoisme.</p>
+<h3>Contoh Utama</h3>
+<p><strong>Summer Palace (Yiheyuan)</strong> di Beijing, yang memadukan bukit Longevity (Wanshou Shan) dan danau Kunming. Juga <strong>Chengde Mountain Resort</strong> sebagai tempat peristirahatan musim panas.</p>
+</div>
+</div>
+
+<div class="tab-content" id="b3s4">
+<div class="card">
+<h2>📜 3. Taman Pribadi Kaum Terpelajar (Scholar Gardens)</h2>
+<p>Berkembang pesat di wilayah selatan (Jiangnan), khususnya di kota <strong>Suzhou</strong>. Taman ini dimiliki oleh pensiunan pejabat pemerintah, penyair, filsuf, dan seniman.</p>
+<h3>Konsep Mikrokosmos</h3>
+<p>Karena keterbatasan lahan di perkotaan, lanskap ini dirancang sebagai miniatur alam semesta. Arsitek lanskap menciptakan ilusi gunung besar hanya dari beberapa bongkah batu, dan samudra luas dari sebuah kolam kecil.</p>
+<h3>Taman sebagai Lukisan dan Puisi 3D</h3>
+<p>Berbeda dengan taman barat yang berfokus pada bunga, taman sarjana adalah karya sastra spasial:</p>
+<ul>
+<li>Menghindari penanaman yang terlalu simetris dan beraneka warna</li>
+<li>Paviliun sering diberi kaligrafi berisi puisi</li>
+<li>Kaligrafi mendeskripsikan suasana taman saat hujan, salju, atau bulan purnama</li>
+</ul>
+</div>
+</div>
+
+<div class="tab-content" id="b3s5">
+<div class="card">
+<h2>🎋 4. Teknik Tata Ruang dan Elemen Desain Kunci</h2>
+<h3>Batu Taihu (Taihu Scholars' Rocks)</h3>
+<p>Batu kapur dari dasar Danau Tai yang terkikis air secara alami sehingga memiliki lubang-lubang yang rumit. Batu ini dianggap sebagai kerangka bumi dan diposisikan secara dramatis sebagai titik fokus (focal point) atau disusun meniru lanskap pegunungan terjal.</p>
+<h3>Jalur Berkelok (Zig-zag)</h3>
+<p>Dalam budaya Cina, roh jahat dipercaya hanya bisa bergerak dalam garis lurus. Oleh karena itu, jembatan dan koridor dibangun berkelok-kelok. Secara spasial, ini berfungsi:</p>
+<ul>
+<li>Memperlambat langkah pengunjung</li>
+<li>Memaksa mereka melihat taman dari berbagai sudut (perspektif dinamis)</li>
+<li>Membuat taman kecil terasa sangat luas</li>
+</ul>
+<h3>Jiejing (Borrowed Scenery)</h3>
+<p>Teknik tata ruang paling jenius dari Cina. Perancang dengan sengaja membiarkan lanskap di luar tapak — seperti puncak pagoda di kejauhan, pegunungan tetangga — terlihat dari dalam taman. Mereka menggunakan <strong>Moon Gate</strong> (pintu berbentuk bulan) atau jendela bermotif kerawang untuk membingkai pemandangan luar.</p>
+<h3>Arsitektur sebagai Penikmat Alam</h3>
+<p>Bangunan tidak mendominasi taman, melainkan ditempatkan secara strategis di titik-titik terbaik untuk mengamati elemen alam tertentu pada musim tertentu.</p>
+<div class="info-box success">
+<h4>🏆 Warisan Dunia</h4>
+<p>Taman-taman klasik Suzhou ditetapkan sebagai Situs Warisan Dunia UNESCO pada 1997, mengakui keunikan dan nilai universal taman sarjana Cina.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- BAB 4 -->
+<div class="mat-section" id="bab4">
+<div class="sub-nav">
+<button class="sub-btn active" onclick="showSub('b4s1')">Pendahuluan</button>
+<button class="sub-btn" onclick="showSub('b4s2')">Era Heian</button>
+<button class="sub-btn" onclick="showSub('b4s3')">Era Kamakura-Muromachi</button>
+<button class="sub-btn" onclick="showSub('b4s4')">Era Momoyama-Edo</button>
+<button class="sub-btn" onclick="showSub('b4s5')">Konsep Spasial Kunci</button>
+</div>
+
+<div class="tab-content active" id="b4s1">
+<img src="https://image.qwenlm.ai/public_source/362f5e98-3850-4bb3-a220-5c03afb7613b/153b2f553-b140-4b45-a1b8-68303e81e5f9.png" alt="Japanese Landscape" class="mat-img">
+<div class="card">
+<h2>⛩️ Sejarah Lanskap di Jepang</h2>
+<h3>Pendahuluan</h3>
+<p>Meskipun pada awalnya sangat dipengaruhi oleh Cina, lanskap Jepang berevolusi menjadi sesuatu yang jauh lebih <strong>minimalis, abstrak, dan deeply spiritual</strong>. Jika Cina mencoba meniru alam menjadi miniatur yang realistis, Jepang memilih untuk mengekstrak esensi alam menjadi bentuk yang paling murni dan abstrak.</p>
+<p>Perkembangan lanskap Jepang dimulai dari kepercayaan animisme Shinto, kemudian dipengaruhi Buddhisme, dan mencapai puncaknya dalam estetika Wabi-Sabi.</p>
+</div>
+</div>
+
+<div class="tab-content" id="b4s2">
+<div class="card">
+<h2>🌸 1. Akar Shinto dan Era Heian (794–1185)</h2>
+<h3>Shinto — Harmoni dan Alam Surga</h3>
+<p>Jauh sebelum adanya taman formal, masyarakat Jepang mempraktikkan <strong>Shinto</strong>, kepercayaan animisme yang memandang bahwa dewa atau roh suci (<strong>Kami</strong>) bersemayam di dalam elemen alam seperti pohon besar, air terjun, atau batu yang unik (<strong>Iwakura</strong>).</p>
+<p>Alam tidak diubah, melainkan ditandai dengan <strong>tali suci (shimenawa)</strong> sebagai ruang sakral.</p>
+<h3>Taman Shinden-zukuri</h3>
+<p>Vila bangsawan dibangun menghadap kolam asimetris yang sangat luas. Taman ini dirancang untuk dinikmati dari atas perahu kecil sambil membaca puisi, memainkan musik, atau menikmati pantulan bulan di air.</p>
+<h3>Taman Tanah Suci (Jodo)</h3>
+<p>Dipengaruhi oleh sekte Buddha Tanah Suci, taman ini dirancang untuk memodelkan "Surga Barat" milik Buddha Amida di dunia fana. Fitur utamanya adalah pulau suci di tengah kolam yang hanya bisa diakses melalui <strong>jembatan melengkung</strong> yang indah, melambangkan penyeberangan dari dunia fana ke alam pencerahan.</p>
+</div>
+</div>
+
+<div class="tab-content" id="b4s3">
+<div class="card">
+<h2>🧘 2. Era Kamakura dan Muromachi (1185–1573): Zen dan Abstraksi Ekstrem</h2>
+<p>Kekuasaan beralih dari bangsawan ke tangan kelas militer (Samurai), dan ajaran Buddha Zen mulai mendominasi. Lanskap tidak lagi menjadi tempat berpesta, melainkan alat untuk meditasi yang keras dan disiplin.</p>
+<h3>Karesansui (Taman Kering / Zen Garden)</h3>
+<p>Ini adalah pencapaian abstraksi spasial tertinggi Jepang. Taman ini <strong>tidak menggunakan air sama sekali</strong>.</p>
+<p><strong>Elemen Pemodelan:</strong></p>
+<ul>
+<li>Pasir putih atau kerikil diratakan dan disapu (raked) membentuk pola riak ombak, melambangkan samudra yang luas</li>
+<li>Susunan batu yang dipilih dengan sangat teliti merepresentasikan pegunungan, pulau, atau air terjun kering</li>
+</ul>
+<h3>Ryoan-ji di Kyoto</h3>
+<p>Taman ikonik yang berukuran sangat kecil dan hanya berisi <strong>15 buah batu</strong> di atas kerikil. Namun dirancang dengan proporsi visual sedemikian rupa sehingga dari sudut manapun kita duduk di beranda, <strong>selalu ada satu batu yang tersembunyi dari pandangan</strong>. Ini mengajarkan bahwa manusia tidak pernah bisa melihat keseluruhan kebenaran semesta secara utuh.</p>
+<div class="info-box">
+<h4> 15 Batu Ryoan-ji</h4>
+<p>Filosofi di balik 15 batu Ryoan-ji: pengamat tidak dapat melihat semua batu sekaligus. Ini mengajarkan kerendahan hati dan pemahaman bahwa kebenaran mutlak tidak dapat dicapai oleh manusia biasa.</p>
+</div>
+</div>
+</div>
+
+<div class="tab-content" id="b4s4">
+<div class="card">
+<h2>🍵 3. Era Azuchi-Momoyama (1568–1600) & Edo (1603–1868)</h2>
+<h3>Roji (Jalur Berembun) — Taman Teh</h3>
+<p>Era ini melahirkan Upacara Minum Teh (<strong>Chanoyu</strong>) yang disempurnakan oleh <strong>Sen no Rikyu</strong>. Taman teh bukanlah tempat untuk bersantai, melainkan <strong>jalur transisi spiritual</strong>.</p>
+<p><strong>Elemen Kunci:</strong></p>
+<ul>
+<li><strong>Batu pijakan (tobi-ishi):</strong> Diatur jaraknya untuk memandu tempo langkah pengunjung</li>
+<li><strong>Lentera batu (toro):</strong> Untuk penerangan remang-remang</li>
+<li><strong>Tsukubai:</strong> Baskom batu berisi air di mana tamu harus berjongkok merendahkan diri untuk mencuci tangan dan mulut</li>
+</ul>
+<h3>Filosofi Wabi-Sabi</h3>
+<p>Lanskap ini merayakan keindahan dalam <strong>ketidaksempurnaan, kepolosan, dan kefanaan material</strong>. Batu yang ditumbuhi lumut, daun musim gugur yang dibiarkan jatuh, atau kayu pagar yang menua secara alami sangat dihargai.</p>
+<h3>Kaiyu-shiki-teien (Taman Berjalan/Strolling Garden)</h3>
+<p>Pada masa damai di bawah Keshogunan Tokugawa, para daimyo membangun lanskap skala besar yang menggabungkan seluruh elemen dari era sebelumnya.</p>
+<ul>
+<li>Taman dirancang sebagai rute perjalanan</li>
+<li>Pengunjung harus berjalan menyusuri jalan setapak yang berputar-putar</li>
+<li>Setiap belokan membuka sudut pandang baru yang mengejutkan</li>
+<li>Seolah-olah membuka gulungan lukisan tradisional lapis demi lapis</li>
+</ul>
+<p>Contoh terbaik: <strong>Katsura Imperial Villa</strong>.</p>
+</div>
+</div>
+
+<div class="tab-content" id="b4s5">
+<div class="card">
+<h2>🎭 4. Konsep Spasial Kunci dalam Lanskap Jepang</h2>
+<h3>Ma (Ruang Negatif)</h3>
+<p>Dalam desain Jepang, area yang kosong (seperti hamparan kerikil putih atau dinding yang polos) sama pentingnya, atau bahkan lebih penting, daripada objek yang ada di dalamnya. <strong>Ma memberikan jeda visual agar pikiran bisa bernapas.</strong></p>
+<h3>Miegakure (Sembunyikan dan Ungkapkan)</h3>
+<p>Prinsip menyembunyikan sebagian pemandangan (misalnya di balik bukit kecil, rimbunan bambu, atau pagar bambu) untuk memancing rasa penasaran pengunjung agar terus berjalan menjelajah.</p>
+<h3>Shakkei (Meminjam Pemandangan)</h3>
+<p>Sama seperti konsep Jiejing di Cina, taman Jepang sering dirancang seolah-olah pegunungan di kejauhan adalah bagian dari taman itu sendiri, menciptakan ilusi ruang tanpa batas pada tapak yang sebenarnya sangat sempit.</p>
+<div class="info-box success">
+<h4>🌏 Perbandingan</h4>
+<p><strong>Cina:</strong> Meniru alam → Miniatur realistis | <strong>Jepang:</strong> Mengekstrak esensi → Abstraksi murni | <strong>Eropa:</strong> Menaklukkan alam → Geometri ketat | <strong>Nusantara:</strong> Menyatu dengan alam → Kosmologi organik</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- KESIMPULAN -->
+<div class="section" id="page-kesimpulan">
+<button class="back-btn" onclick="showPage('beranda')">← Kembali ke Beranda</button>
+<img src="https://image.qwenlm.ai/public_source/362f5e98-3850-4bb3-a220-5c03afb7613b/175de4440-cb54-421d-b604-6c2f87e08cfe.png" alt="Conclusion" class="mat-img">
+<div class="card">
+<h2>📝 Kesimpulan — Perbandingan Empat Tradisi Lanskap Dunia</h2>
+<div class="conclusion-grid">
+<div class="conclusion-card">
+<h4>🇩 Indonesia (Nusantara)</h4>
+<p><strong>Pendekatan:</strong> Kosmologi organik, menyatu dengan alam<br><strong>Konsep Kunci:</strong> Tri Hita Karana, Subak, Punden Berundak, Pura<br><strong>Material:</strong> Batu alam, tanah, air, tanaman tropis<br><strong>Filosofi:</strong> Alam sebagai tempat bersemayam roh dan dewa</p>
+</div>
+<div class="conclusion-card">
+<h4>🇪🇺 Eropa</h4>
+<p><strong>Pendekatan:</strong> Geometri ketat, menaklukkan alam<br><strong>Konsep Kunci:</strong> Parter, Aksis, Ha-ha Wall, Terasering<br><strong>Material:</strong> Batu potong, marmer, tanaman topiari<br><strong>Filosofi:</strong> Rasionalitas, dominasi manusia atas alam</p>
+</div>
+<div class="conclusion-card">
+<h4>🇨🇳 Cina</h4>
+<p><strong>Pendekatan:</strong> Meniru alam, harmoni kosmis<br><strong>Konsep Kunci:</strong> Jiejing, Batu Taihu, Yin-Yang, Feng Shui<br><strong>Material:</strong> Batu Taihu, air, paviliun kayu, kaligrafi<br><strong>Filosofi:</strong> Taoisme, keseimbangan Yin-Yang, Qi</p>
+</div>
+<div class="conclusion-card">
+<h4>🇯🇵 Jepang</h4>
+<p><strong>Pendekatan:</strong> Abstraksi murni, minimalisme<br><strong>Konsep Kunci:</strong> Karesansui, Ma, Wabi-Sabi, Miegakure<br><strong>Material:</strong> Pasir/kerikil, batu, lumut, bambu<br><strong>Filosofi:</strong> Zen Buddhisme, ketidaksempurnaan, kefanaan</p>
+</div>
+</div>
+</div>
+<div class="card">
+<h2>🔑 Poin-Poin Kunci</h2>
+<ul class="obj-list">
+<li><strong>Nusantara:</strong> Lanskap vernakular yang demokratis dan spiritual — Subak Bali adalah bukti kearifan ekologis tertua</li>
+<li><strong>Eropa:</strong> Evolusi dari tertutup (Hortus Conclusus) → geometris (Renaisans/Barok) → naturalis (Romantik)</li>
+<li><strong>Cina:</strong> Mikrokosmos dalam lahan kecil — teknik Jiejing dan penggunaan Batu Taihu menciptakan ilusi alam semesta</li>
+<li><strong>Jepang:</strong> Abstraksi ekstrem — Karesansui mengajarkan bahwa yang kosong (Ma) sama pentingnya dengan yang terisi</li>
+<li><strong>Kontemporer:</strong> Semua tradisi kini berkonvergensi pada isu keberlanjutan ekologis dan mitigasi perubahan iklim</li>
+</ul>
+<div class="info-box success">
+<h4>🌍 Relevansi Masa Kini</h4>
+<p>Pemahaman sejarah lanskap membantu kita merancang tapak yang tidak hanya indah secara visual, tetapi juga berkelanjutan secara ekologis, bermakna secara kultural, dan responsif terhadap konteks lokal — prinsip yang sangat relevan untuk masa depan arsitektur lanskap.</p>
+</div>
+</div>
+</div>
+
+<!-- LATIHAN SOAL -->
+<div class="section" id="page-latihan">
+<button class="back-btn" onclick="showPage('beranda')">← Kembali ke Beranda</button>
+<h1 style="font-family:'Poppins';color:var(--primary);font-size:1.8rem;margin-bottom:0.5rem;">✏️ Latihan Soal</h1>
+<p style="color:var(--text2);margin-bottom:1.5rem;">Pilih latihan per bab atau latihan akhir. Soal akan diacak setiap kali Anda memulai.</p>
+<img src="https://image.qwenlm.ai/public_source/362f5e98-3850-4bb3-a220-5c03afb7613b/10c3a1a1e-64fa-4963-be88-37234f29fc8f.png" alt="Quiz" class="mat-img" style="max-height:200px;">
+<div class="topic-grid" style="margin-top:1.5rem;">
+<div class="topic-card" onclick="startQuiz('bab1')">
+<div class="icon">🏛️</div>
+<h3>Latihan Bab 1</h3>
+<p>Sejarah Lanskap Indonesia — 20 soal acak</p>
+</div>
+<div class="topic-card" onclick="startQuiz('bab2')">
+<div class="icon"></div>
+<h3>Latihan Bab 2</h3>
+<p>Sejarah Lanskap Eropa — 20 soal acak</p>
+</div>
+<div class="topic-card" onclick="startQuiz('bab3')">
+<div class="icon">🏮</div>
+<h3>Latihan Bab 3</h3>
+<p>Sejarah Lanskap Cina — 20 soal acak</p>
+</div>
+<div class="topic-card" onclick="startQuiz('bab4')">
+<div class="icon">⛩️</div>
+<h3>Latihan Bab 4</h3>
+<p>Sejarah Lanskap Jepang — 20 soal acak</p>
+</div>
+<div class="topic-card" onclick="startQuiz('final')" style="background:linear-gradient(135deg,#dc2626,#f97316);">
+<div class="icon">🎓</div>
+<h3>Latihan Akhir</h3>
+<p>Semua Bab — 20 soal acak dari seluruh materi</p>
+</div>
+</div>
+</div>
+
+<!-- QUIZ AREA -->
+<div class="section" id="page-quiz">
+<button class="back-btn" onclick="exitQuiz()">← Kembali ke Menu Latihan</button>
+<div class="card">
+<div class="form-group" id="quizForm">
+<label>Nama Siswa</label>
+<input type="text" id="studentName" placeholder="Masukkan nama lengkap">
+</div>
+<div class="form-group" id="quizForm2">
+<label>Kelas</label>
+<input type="text" id="studentClass" placeholder="Contoh: XI DPIB 1">
+</div>
+<div class="quiz-nav">
+<button class="btn btn-primary" id="startQuizBtn" onclick="beginQuiz()"> Mulai Mengerjakan</button>
+</div>
+</div>
+<div id="quizArea" style="display:none;">
+<div class="quiz-container">
+<div class="quiz-header">
+<span class="quiz-info" id="quizTitle">Latihan Bab 1</span>
+<span class="quiz-info" id="quizCounter">Soal 1 dari 20</span>
+</div>
+<div class="quiz-progress"><div class="quiz-progress-bar" id="progressBar" style="width:5%"></div></div>
+<div class="quiz-question" id="quizQuestion"></div>
+<div class="quiz-options" id="quizOptions"></div>
+<div class="quiz-nav">
+<button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()" disabled>← Sebelumnya</button>
+<button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
+<button class="btn btn-success" id="submitBtn" onclick="submitQuiz()" style="display:none;"> Lihat Hasil</button>
+</div>
+</div>
+</div>
+<div id="resultArea" style="display:none;"></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+<div class="modal">
+<h3 id="modalTitle">Konfirmasi</h3>
+<p id="modalMsg">Apakah Anda yakin?</p>
+<div class="modal-btns">
+<button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+<button class="btn btn-primary" id="modalConfirmBtn" onclick="modalConfirm()">Ya, Kirim</button>
+</div>
+</div>
+</div>
+
+<script>
+// ==================== NAVIGATION ====================
+function showPage(page){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById('page-'+page).classList.add('active');
+document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+const navMap={beranda:0,materi:1,kesimpulan:2,latihan:3};
+if(navMap[page]!==undefined)document.querySelectorAll('.nav-link')[navMap[page]].classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+closeNav();
+}
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open');}
+function closeNav(){document.getElementById('navLinks').classList.remove('open');}
+
+// ==================== CHAPTER/SUB NAV ====================
+function showChapter(chap){
+document.querySelectorAll('.mat-section').forEach(s=>s.classList.remove('active'));
+document.getElementById(chap).classList.add('active');
+document.querySelectorAll('.chap-btn').forEach(b=>b.classList.remove('active'));
+const idx={bab1:0,bab2:1,bab3:2,bab4:3};
+document.querySelectorAll('.chap-btn')[idx[chap]].classList.add('active');
+document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+document.querySelectorAll('.tab-content')[0].classList.add('active');
+document.querySelectorAll('.sub-btn').forEach(b=>b.classList.remove('active'));
+document.querySelectorAll('.sub-btn')[0].classList.add('active');
+}
+function showSub(id){
+const parent=document.getElementById(id).parentElement;
+parent.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+parent.querySelectorAll('.sub-btn').forEach(b=>b.classList.remove('active'));
+const btns=parent.querySelectorAll('.sub-btn');
+const contents=parent.querySelectorAll('.tab-content');
+let ci=0;
+contents.forEach((c,i)=>{if(c.id===id)ci=i;});
+if(btns[ci])btns[ci].classList.add('active');
+}
+
+// ==================== QUESTION BANKS ====================
+// Bab 1: Sejarah Lanskap Indonesia (100 soal)
+const bankBab1=[
+{q:"Apa konsep dasar kosmologi masyarakat Nusantara pra-kolonial mengenai alam?",o:["Alam sebagai sumber daya ekonomi","Alam sebagai sesuatu yang sakral","Alam sebagai tantangan yang harus ditaklukkan","Alam sebagai tempat hiburan","Alam sebagai wilayah ekspansi"],a:1,e:"Masyarakat Nusantara pra-kolonial memandang alam sebagai sesuatu yang sakral. Gunung dianggap sebagai tempat bersemayamnya para dewa atau roh nenek moyang, sementara laut adalah dunia bawah."},
+{q:"Konsep 'punden berundak' dalam masyarakat Nusantara pra-kolonial merujuk pada...",o:["Sistem irigasi bertingkat","Struktur bertingkat sebagai tempat bersemayam roh nenek moyang","Teknik bangunan bertingkat untuk perumahan","Sistem pertanian terasering","Jenis candi Hindu"],a:1,e:"Punden berundak adalah struktur bertingkat yang dianggap sebagai tempat bersemayamnya roh nenek moyang dalam kepercayaan masyarakat Nusantara sebelum masa kerajaan."},
+{q:"Candi Borobudur dan Prambanan dirancang sebagai lanskap makrokosmos yang terinspirasi dari konsep...",o:["Taman Eden","Gunung Meru (gunung kosmis)","Gunung Olympus","Gunung Fuji","Gunung Sinai"],a:1,e:"Candi Borobudur dan Prambanan dirancang berdasarkan konsep Gunung Meru (gunung kosmis), melambangkan pusat alam semesta dalam kosmologi Hindu-Buddha."},
+{q:"Sistem Subak di Bali berlandaskan filosofi...",o:["Tri Hita Karana","Pancha Sila","Tri Murti","Catur Warna","Panca Yadnya"],a:0,e:"Sistem Subak berlandaskan filosofi Tri Hita Karana, yaitu keseimbangan antara manusia, alam, dan Tuhan."},
+{q:"Dalam filosofi Tri Hita Karana, terdapat pembagian ruang yang jelas antara...",o:["Area perkotaan dan pedesaan","Area suci (pura), area manusia (permukiman), dan area alam (hutan/sumber air)","Area pertanian dan perindustrian","Area pemerintah dan rakyat","Area dalam dan luar keraton"],a:1,e:"Tri Hita Karana membagi ruang menjadi area suci (pura), area manusia (permukiman), dan area alam (hutan/sumber air)."},
+{q:"Kebun Raya Bogor didirikan pada tahun...",o:["1817","1850","1900","1750","1920"],a:0,e:"Kebun Raya Bogor didirikan pada tahun 1817 oleh Profesor Caspar Georg Carl Reinwardt."},
+{q:"Siapakah pendiri Kebun Raya Bogor?",o:["Thomas Karsten","Caspar Georg Carl Reinwardt","Made Wijaya","Hendrik Petrus Berlage","Ir. Soekarno"],a:1,e:"Kebun Raya Bogor didirikan oleh Profesor Caspar Georg Carl Reinwardt."},
+{q:"Gaya lanskap awal Kebun Raya Bogor berakar dari...",o:["Gaya Prancis Barok","English Landscape Garden","Gaya Jepang Zen","Gaya Cina Klasik","Gaya Italia Renaisans"],a:1,e:"Kebun Raya Bogor awalnya berakar dari gaya lanskap Inggris (English Landscape Garden) yang mengedepankan padang rumput dan danau buatan."},
+{q:"Thomas Karsten membawa konsep apa ke Indonesia?",o:["Garden City","Art Deco","Bauhaus","Postmodernisme","Deconstructivism"],a:0,e:"Thomas Karsten membawa konsep Garden City ke Indonesia, merancang tata kota seperti Menteng di Jakarta dan Ijen Boulevard di Malang."},
+{q:"Kota-kota berikut yang dirancang oleh Thomas Karsten adalah...",o:["Surabaya, Semarang, Medan","Bandung, Malang, Menteng Jakarta","Yogyakarta, Solo, Cirebon","Makassar, Manado, Ambon","Palembang, Jambi, Padang"],a:1,e:"Thomas Karsten merancang tata kota Bandung, Malang, dan kawasan Menteng di Jakarta."},
+{q:"Taman Sari di Yogyakarta dibangun pada pertengahan abad ke...",o:["16","17","18","19","20"],a:2,e:"Taman Sari dibangun pada pertengahan abad ke-18 di Yogyakarta."},
+{q:"Fungsi Taman Sari di Yogyakarta meliputi, KECUALI...",o:["Tempat rekreasi sultan","Area pertahanan","Jalur evakuasi rahasia","Pusat perdagangan internasional","Makna filosofis sufistik"],a:3,e:"Taman Sari berfungsi sebagai tempat rekreasi, area pertahanan, jalur evakuasi rahasia, dan memiliki makna filosofis sufistik. Bukan pusat perdagangan."},
+{q:"Gua Sunyaragi terletak di...",o:["Yogyakarta","Cirebon","Solo","Bandung","Semarang"],a:1,e:"Gua Sunyaragi terletak di Cirebon, merupakan taman air dari batu karang yang dirancang seperti gua-gua pertapaan."},
+{q:"Era Soekarno menggunakan lanskap untuk...",o:["Membangun identitas bangsa dan menunjukkan kebesaran bangsa","Menghancurkan peninggalan kolonial","Menciptakan taman pribadi presiden","Mengembangkan pariwisata internasional","Membangun kawasan industri"],a:0,e:"Di era Soekarno, lanskap digunakan untuk membangun identitas bangsa, seperti kawasan Monas dan Gelora Bung Karno yang monumental."},
+{q:"Siapakah yang mempopulerkan 'Taman Bali' ke seluruh dunia?",o:["Thomas Karsten","Made Wijaya","Soekarno","Reinwardt","Le Nôtre"],a:1,e:"Made Wijaya adalah arsitek lanskap yang mempopulerkan 'Taman Bali' ke seluruh dunia pada akhir abad ke-20."},
+{q:"Konsep 'Garden City' yang dibawa ke Indonesia berasal dari...",o:["Prancis","Jerman","Inggris","Belanda","Amerika"],a:2,e:"Konsep Garden City berasal dari Inggris, diperkenalkan oleh Ebenezer Howard pada akhir abad ke-19."},
+{q:"Pohon-pohon yang sering digunakan dalam konsep Indische Empire untuk meneduhkan jalan adalah...",o:["Pinus dan cemara","Trembesi dan beringin","Palm dan kelapa","Sakura dan maple","Cactus dan agave"],a:1,e:"Dalam konsep Indische Empire, pohon-pohon peneduh besar seperti trembesi dan beringin digunakan untuk meredam suhu tropis."},
+{q:"Masuknya Hindu-Buddha ke Nusantara membawa konsep tata ruang makrokosmos yang berasal dari...",o:["Cina","Jepang","India","Persia","Mesir"],a:2,e:"Masuknya pengaruh India membawa konsep tata ruang makrokosmos ke dalam lanskap pulau Jawa dan Sumatra."},
+{q:"Petirtaan Jolotundo terletak di lereng Gunung...",o:["Merapi","Semeru","Penanggungan","Bromo","Rinjani"],a:2,e:"Petirtaan Jolotundo terletak di lereng Gunung Penanggungan, Jawa Timur."},
+{q:"Tirta Empul terletak di...",o:["Jawa Barat","Bali","NTT","Sumatra","Sulawesi"],a:1,e:"Tirta Empul terletak di Bali, merupakan kolam berundak untuk penyucian spiritual."},
+{q:"Zonasi sakral masyarakat Baduy membagi wilayah berdasarkan...",o:["Jenis tanaman","Tingkat kesucian (Baduy Dalam dan Baduy Luar)","Jenis tanah","Ketinggian lahan","Jumlah penduduk"],a:1,e:"Suku Baduy membagi wilayah berdasarkan tingkat kesucian: Baduy Dalam (paling suci) dan Baduy Luar (transisi)."},
+{q:"Hutan larangan (hutan titipan) dalam masyarakat Baduy berfungsi sebagai...",o:["Tempat berburu","Daerah resapan air","Tempat tinggal","Area pertanian","Tempat upacara"],a:1,e:"Hutan larangan (hutan titipan) dijaga ketat di area hulu sebagai daerah resapan air."},
+{q:"Dalam masyarakat Baduy, rumah tidak boleh mengubah kontur tanah. Tiang rumah disesuaikan dengan...",o:["Ketinggian air tanah","Kemiringan tanah menggunakan batu penyangga","Arah mata angin","Jumlah anggota keluarga","Posisi bintang"],a:1,e:"Rumah Baduy tidak boleh mengubah kontur tanah; tiang rumah disesuaikan dengan kemiringan tanah menggunakan batu penyangga, tanpa penggalian."},
+{q:"Candi Borobudur dikelilingi oleh pegunungan kembar...",o:["Bromo-Semeru","Sindoro-Sumbing dan Merbabu-Merapi","Gede-Pangrango","Salak-Pangrango","Arjuno-Welirang"],a:1,e:"Candi Borobudur dikelilingi oleh pegunungan kembar Sindoro-Sumbing dan Merbabu-Merapi, menjadikannya poros kosmis."},
+{q:"Gaya Indische Empire merupakan adaptasi orang Belanda terhadap...",o:["Cuaca dingin Eropa","Iklim tropis Nusantara","Musim salju","Kelembapan rendah","Tanah gurun"],a:1,e:"Gaya Indische Empire adalah adaptasi orang Belanda terhadap iklim tropis Nusantara yang panas, lembap, dan basah."},
+{q:"Monumen Nasional (Monas) dibangun pada era...",o:["Kolonial Belanda","Soekarno (Era Kemerdekaan)","Soeharto","Reformasi","Jokowi"],a:1,e:"Monas dibangun pada era Soekarno sebagai simbol identitas nasional dan kebesaran bangsa."},
+{q:"Fokus lanskap Indonesia saat ini bergeser ke arah...",o:["Pembangunan monumen","Infrastruktur hijau dan mitigasi ekologis","Perluasan lahan pertanian","Pembangunan gedung pencakar langit","Ekspansi kawasan industri"],a:1,e:"Saat ini, fokus lanskap Indonesia bergeser ke infrastruktur hijau, seperti taman polder, hutan kota, dan rain garden."},
+{q:"IKN (Ibu Kota Nusantara) dirancang dengan konsep...",o:["Smart city","Forest city","Garden city","Eco city","Cyber city"],a:1,e:"IKN dirancang dengan konsep forest city, di mana 65% area akan berupa ruang terbuka hijau."},
+{q:"Rain garden berfungsi untuk...",o:["Menghiasi taman","Meresapkan air ke dalam tanah","Menyimpan air minum","Membendung sungai","Mengalirkan limbah"],a:1,e:"Rain garden (taman tadah hujan) berfungsi untuk meresapkan air ke dalam tanah, membantu mitigasi banjir."},
+{q:"Taman polder digunakan untuk...",o:["Tempat rekreasi","Mitigasi banjir","Pertanian ikan","Pusat perdagangan","Pembuatan jalan"],a:1,e:"Taman polder digunakan untuk mitigasi banjir, terutama di kota-kota seperti Jakarta."},
+{q:"Candi Borobudur melambangkan...",o:["Gunung Meru (pusat alam semesta)","Gunung Sinai","Gunung Olympus","Gunung Fuji","Gunung Ararat"],a:0,e:"Candi Borobudur melambangkan Gunung Meru, pusat alam semesta dalam kosmologi Hindu-Buddha."},
+{q:"Taman Sari memiliki makna filosofis sufistik mengenai...",o:["Perjalanan perdagangan","Perjalanan jiwa menuju Tuhan","Perjalanan militer","Perjalanan diplomatik","Perjalanan ekonomi"],a:1,e:"Taman Sari memiliki makna filosofis sufistik mengenai perjalanan jiwa menuju Tuhan."},
+{q:"Gua Sunyaragi dirancang seperti gua-gua pertapaan yang melambangkan konsep...",o:["Keabadian","Fana (ketidakkekalan)","Kekuatan","Keindahan","Kekayaan"],a:1,e:"Gua Sunyaragi melambangkan konsep fana (ketidakkekalan) dalam perjalanan spiritual menuju Tuhan."},
+{q:"Kebun Raya Bogor awalnya digunakan untuk mengumpulkan tanaman...",o:["Hias","Bernilai ekonomi","Langka saja","Beracun","Aroma saja"],a:1,e:"Kebun Raya Bogor awalnya digunakan untuk mengumpulkan tanaman bernilai ekonomi seperti kina, karet, dan sawit."},
+{q:"Menteng di Jakarta dirancang dengan mempertimbangkan...",o:["Kepadatan bangunan","Ruang terbuka hijau, kontur tanah, dan boulevard teduh","Lalu lintas kendaraan","Pusat perbelanjaan","Kawasan industri"],a:1,e:"Menteng dirancang dengan mempertimbangkan ruang terbuka hijau, kontur tanah, dan boulevard yang teduh."},
+{q:"Era Pra-Kolonial Nusantara memandang laut sebagai...",o:["Sumber ekonomi utama","Dunia bawah","Tempat wisata","Jalur perdagangan","Wilayah ekspansi"],a:1,e:"Dalam kosmologi Nusantara pra-kolonial, gunung dianggap tempat bersemayamnya dewa, sementara laut adalah dunia bawah."},
+{q:"Sistem terasering Subak dirancang untuk...",o:["Mempercantik pemandangan","Mencegah erosi dan mengoptimalkan distribusi air","Menyimpan air hujan","Membendung sungai","Membuat kolam ikan"],a:1,e:"Sistem terasering Subak dirancang untuk mencegah erosi dan mengoptimalkan distribusi air secara gravitasi tanpa merusak kontur asli bumi."},
+{q:"Subak diakui UNESCO sebagai Warisan Budaya Tak Benda pada tahun...",o:["2010","2012","2015","2018","2020"],a:1,e:"Subak Bali diakui UNESCO sebagai Warisan Budaya Tak Benda pada tahun 2012."},
+{q:"Gelora Bung Karno dibangun sebagai bagian dari...",o:["Program pariwisata","Lanskap nasionalisme era Soekarno","Program pendidikan","Pembangunan militer","Revolusi industri"],a:1,e:"Gelora Bung Karno dibangun sebagai bagian dari lanskap nasionalisme era Soekarno untuk membentuk identitas bangsa."},
+{q:"Tanaman tropis lokal yang dipadukan dalam taman Bali modern meliputi...",o:["Mawar dan tulip","Pisang-pisangan, palem, heliconia","Sakura dan maple","Lavender dan rosemary","Kaktus dan sukulen"],a:1,e:"Taman Bali modern memadukan tanaman tropis lokal seperti pisang-pisangan, palem, dan heliconia."},
+{q:"Rekayasa hidrologi pada era Hindu-Buddha ditunjukkan oleh...",o:["Waduk modern","Petirtaan dan Tirta Empul","Terowongan bawah tanah","Bendungan beton","Saluran PVC"],a:1,e:"Rekayasa hidrologi era Hindu-Buddha ditunjukkan oleh petirtaan (seperti Jolotundo) dan Tirta Empul yang menggunakan struktur batu presisi."},
+{q:"Konsep lanskap kontemporer Indonesia sangat berkaitan dengan...",o:["Pembangunan monumen","Mitigasi ekologis dan arsitektur berkelanjutan","Perluasan lahan pertanian","Pembangunan kawasan industri","Ekspansi perumahan"],a:1,e:"Lanskap kontemporer Indonesia berfokus pada mitigasi ekologis, penanganan banjir, ruang terbuka hijau perkotaan, dan arsitektur berkelanjutan."},
+{q:"Bundaran HI di Jakarta merupakan contoh lanskap dari era...",o:["Kolonial Belanda","Soekarno (Nasionalisme)","Reformasi","Modern 2000-an","Prasejarah"],a:1,e:"Bundaran HI merupakan contoh lanskap monumental era Soekarno yang dibentuk dengan orientasi poros geometri yang tegas."},
+{q:"Dalam sistem Subak, air didistribusikan secara...",o:["Pompa listrik","Gravitasi tanpa merusak kontur bumi","Saluran beton","Pipa plastik","Truk tangki"],a:1,e:"Sistem Subak mendistribusikan air secara gravitasi tanpa merusak kontur asli bumi, menunjukkan kearifan ekologis."},
+{q:"Era Kerajaan Islam di Nusantara mengembangkan lanskap yang menggabungkan...",o:["Kosmologi Hindu-Jawa dengan filosofi tasawuf Islam","Kosmologi Cina dengan Buddhisme","Kosmologi Eropa dengan Kristen","Kosmologi Jepang dengan Shinto","Kosmologi India dengan Hindu"],a:0,e:"Era Kerajaan Islam menggabungkan kosmologi Hindu-Jawa dengan filosofi tasawuf (sufisme) Islam dalam lanskapnya."},
+{q:"Kesultanan Yogyakarta dan Cirebon membangun keraton dengan...",o:["Taman air (water castle)","Taman kering (zen garden)","Taman formal Prancis","Taman rock garden","Taman gurun"],a:0,e:"Kerajaan-kerajaan Islam di Jawa membangun keraton dengan taman air (water castle), seperti Taman Sari di Yogyakarta."},
+{q:"Profesor Caspar Georg Carl Reinwardt mendirikan Kebun Raya Bogor sebagai pusat penelitian...",o:["Arsitektur","Botani dan aklimatisasi tanaman","Pertambangan","Perikanan","Peternakan"],a:1,e:"Kebun Raya Bogor didirikan sebagai pusat penelitian botani dan aklimatisasi tanaman ekonomi."},
+{q:"Tanaman ekonomi yang diteliti di Kebun Raya Bogor meliputi...",o:["Mawar dan anggrek","Kina, karet, dan sawit","Padi dan jagung","Teh dan kopi","Bunga matahari dan lavender"],a:1,e:"Kebun Raya Bogor menjadi pusat penelitian tanaman ekonomi seperti kina, karet, dan sawit."},
+{q:"Vila bergaya Indische Empire memiliki ciri khas...",o:["Pekarangan sempit","Pekarangan luas dengan pohon peneduh besar dan beranda terbuka","Desain minimalis","Dinding tanpa jendela","Atap datar"],a:1,e:"Vila bergaya Indische Empire memiliki pekarangan luas, pohon-pohon peneduh besar, dan beranda terbuka untuk beradaptasi dengan iklim tropis."},
+{q:"Boulevard Ijen di Malang dirancang oleh...",o:["Soekarno","Thomas Karsten","Made Wijaya","Reinwardt","Le Nôtre"],a:1,e:"Ijen Boulevard di Malang dirancang oleh Thomas Karsten sebagai bagian dari adaptasi konsep Garden City."},
+{q:"Era kontemporer lanskap Indonesia terutama berfokus pada penanganan masalah di...",o:["Pedesaan terpencil","Jakarta dan IKN","Hutan belantara","Pantai selatan","Gunung berapi"],a:1,e:"Fokus lanskap kontemporer terutama di Jakarta dan IKN, dengan infrastruktur hijau dan mitigasi ekologis."},
+{q:"Punden berundak dalam masyarakat Nusantara sebelum Hindu-Buddha berfungsi sebagai...",o:["Sistem irigasi","Tempat bersemayam roh nenek moyang","Gudang penyimpanan","Pasar tradisional","Benteng pertahanan"],a:1,e:"Punden berundak berfungsi sebagai tempat bersemayamnya roh nenek moyang dalam kepercayaan animisme/dinamisme."},
+{q:"Lanskap kontemporer Indonesia beralih pada penanganan...",o:["Banjaj, RTH perkotaan, dan arsitektur berkelanjutan","Pembangunan mall","Ekspansi bandara","Pembangunan stadion saja","Pembangunan pabrik"],a:0,e:"Lanskap kontemporer Indonesia beralih pada mitigasi ekologis, penanganan banjir, ruang terbuka hijau perkotaan, dan arsitektur berkelanjutan."},
+{q:"Taman Tropis Modern Indonesia pada akhir abad ke-20 memadukan tanaman lokal dengan...",o:["Material beton dan kaca","Material batu alam kasar dan patung tradisional","Material plastik","Material baja saja","Material kaca tempera"],a:1,e:"Taman Tropis Modern memadukan tanaman tropis lokal dengan material batu alam kasar dan patung tradisional."},
+{q:"Konsep kosmologi Nusantara memandang gunung sebagai...",o:["Sumber mineral","Tempat bersemayamnya para dewa atau roh nenek moyang","Wilayah pertanian","Tempat berburu","Batas wilayah"],a:1,e:"Dalam kosmologi Nusantara, gunung dianggap sebagai tempat bersemayamnya para dewa atau roh nenek moyang."},
+{q:"Lanskap vernakular Nusantara bersifat...",o:["Berbasis teknologi modern","Berbasis ekologi dan kearifan lokal","Berbasis impor asing","Berbasis industri","Berbasis militer"],a:1,e:"Lanskap vernakular Nusantara bersifat berbasis ekologi dan kearifan lokal, diterapkan jauh sebelum arsitek lanskap modern lahir."},
+{q:"Subak di Bali bukan sekadar sistem irigasi fisik, melainkan juga lanskap...",o:["Budaya, ekologis, dan spiritual","Industri dan komersial","Militer dan pertahanan","Politik dan ekonomi","Olahraga dan rekreasi"],a:0,e:"Subak bukan sekadar sistem irigasi fisik, melainkan lanskap budaya, ekologis, dan spiritual yang saling terkait."},
+{q:"Candi Borobudur dirancang dengan presisi...",o:["Estetika saja","Geometri dan orientasi astronomis","Ekonomi dan politik","Militer dan pertahanan","Agama dan ritual saja"],a:1,e:"Candi Borobudur dirancang dengan presisi geometri dan orientasi astronomis, bukan sekadar bangunan biasa."},
+{q:"Taman Sari Yogyakarta memiliki fungsi sebagai tempat rekreasi untuk...",o:["Rakyat umum","Sultan","Pedagang","Petani","Pelajar"],a:1,e:"Taman Sari di Yogyakarta berfungsi sebagai tempat rekreasi sultan, area pertahanan, dan memiliki makna filosofis."},
+{q:"Made Wijaya dikenal sebagai arsitek lanskap yang mempopulerkan gaya...",o:["Taman Jepang","Taman Bali","Taman Prancis","Taman Inggris","Taman Cina"],a:1,e:"Made Wijaya mempopulerkan 'Taman Bali' ke seluruh dunia pada akhir abad ke-20."},
+{q:"Konsep Garden City pertama kali diperkenalkan oleh...",o:["Thomas Karsten","Ebenezer Howard","André Le Nôtre","Made Wijaya","Le Corbusier"],a:1,e:"Konsep Garden City pertama kali diperkenalkan oleh Ebenezer Howard di Inggris pada akhir abad ke-19."},
+{q:"Pohon trembesi dan beringin dalam konsep Indische Empire berfungsi untuk...",o:["Hiasan saja","Meredam suhu tropis","Membuat buah","Menyerap polusi saja","Menghalangi angin kencang"],a:1,e:"Pohon trembesi dan beringin digunakan dalam konsep Indische Empire untuk meredam suhu tropis yang panas."},
+{q:"Kolam-kolam di Taman Sari melambangkan...",o:["Kolam renang modern","Laut dan penyucian jiwa","Kolam ikan hias","Kolam industri","Kolam pertanian"],a:1,e:"Kolam-kolam di Taman Sari melambangkan laut dan penyucian jiwa dalam filosofi sufistik."},
+{q:"Gua Sunyaragi dirancang secara...",o:["Simetris dan geometris","Asimetris dan organik","Minimalis dan abstrak","Monumental dan tegak","Fungsional dan sederhana"],a:1,e:"Gua Sunyaragi dirancang sangat asimetris dan organik, melambangkan konsep fana dalam perjalanan spiritual."},
+{q:"Kebun Raya Bogor berakar dari gaya lanskap Inggris yang mengedepankan...",o:["Geometri ketat","Padang rumput dan danau buatan","Batu dan pasir","Topiari simetris","Paving dan beton"],a:1,e:"Kebun Raya Bogor berakar dari gaya English Landscape Garden yang mengedepankan padang rumput dan danau buatan."},
+{q:"Lanskap nasionalisme era Soekarno ditunjukkan oleh kawasan...",o:["Monas, Bundaran HI, dan Gelora Bung Karno","Kebun Raya Bogor","Taman Sari","Candi Borobudur","Subak Bali"],a:0,e:"Lanskap nasionalisme era Soekarno ditunjukkan oleh Monas, Bundaran HI, dan Gelora Bung Karno yang monumental."},
+{q:"Fokus lanskap Indonesia saat ini terutama berkaitan dengan...",o:["Pembangunan monumen baru","Infrastruktur hijau dan mitigasi perubahan iklim","Pembangunan perumahan","Ekspansi industri","Pembangunan bandara"],a:1,e:"Fokus lanskap Indonesia saat ini beralih pada infrastruktur hijau, taman polder, hutan kota, rain garden, dan mitigasi perubahan iklim."},
+{q:"Dalam kosmologi Nusantara, hubungan antara gunung dan laut adalah...",o:["Gunung = dunia atas (sakral), Laut = dunia bawah","Gunung = sumber air, Laut = sumber ikan","Gunung = wilayah pertanian, Laut = wilayah perdagangan","Gunung = tempat tinggal, Laut = tempat berlayar","Gunung = batas utara, Laut = batas selatan"],a:0,e:"Dalam kosmologi Nusantara, gunung dianggap sebagai tempat bersemayamnya dewa (dunia atas/sakral), sementara laut adalah dunia bawah."},
+{q:"Subak Bali menunjukkan sistem manajemen lanskap yang bersifat...",o:["Otoriter dan terpusat","Demokratis dan spiritual","Kapitalis dan komersial","Militer dan defensif","Individualis dan egois"],a:1,e:"Subak merupakan sistem manajemen lanskap yang demokratis dan spiritual, berlandaskan filosofi Tri Hita Karana."},
+{q:"Era Hindu-Buddha di Nusantara membawa konsep...",o:["Tata ruang makrokosmos","Taman kering Zen","Garden City","Hortus Conclusus","English Landscape Garden"],a:0,e:"Masuknya Hindu-Buddha membawa konsep tata ruang makrokosmos ke dalam lanskap pulau Jawa dan Sumatra."},
+{q:"Petirtaan berfungsi untuk...",o:["Pertanian saja","Penyucian spiritual dan manajemen irigasi","Perikanan","Perdagangan","Pertahanan"],a:1,e:"Petirtaan berfungsi untuk penyucian spiritual sekaligus manajemen irigasi, menggunakan struktur batu yang presisi."},
+{q:"Lanskap era kolonial Belanda di Indonesia harus berkompromi dengan...",o:["Iklim tropis yang panas, lembap, dan basah","Musim salju","Kelembapan rendah","Tanah gurun","Angin kencang"],a:0,e:"Pemerintah Hindia Belanda harus berkompromi dengan iklim tropis Nusantara yang panas, lembap, dan basah."},
+{q:"Kawasan Menteng di Jakarta dirancang dengan...",o:["Kepadatan tinggi tanpa ruang hijau","Ruang terbuka hijau, kontur tanah, dan boulevard teduh","Fokus pada perdagangan","Pusat industri","Kawasan militer"],a:1,e:"Menteng dirancang dengan mempertimbangkan ruang terbuka hijau, kontur tanah, dan boulevard yang teduh."},
+{q:"IKN dirancang dengan berapa persen area ruang terbuka hijau?",o:["25%","40%","50%","65%","80%"],a:3,e:"IKN dirancang dengan konsep forest city, di mana 65% area akan berupa ruang terbuka hijau."},
+{q:"Rain garden merupakan sistem untuk...",o:["Mengalirkan air ke sungai","Meresapkan air hujan ke dalam tanah","Menyimpan air di tangki","Membendung banjir","Mengeringkan lahan"],a:1,e:"Rain garden (taman tadah hujan) berfungsi untuk meresapkan air hujan ke dalam tanah, membantu mitigasi banjir."},
+{q:"Taman polder di Indonesia digunakan terutama untuk...",o:["Rekreasi air","Mitigasi banjir di perkotaan","Budidaya ikan","Olahraga air","Transportasi air"],a:1,e:"Taman polder digunakan untuk mitigasi banjir, terutama di kota-kota seperti Jakarta."},
+{q:"Era kontemporer lanskap Indonesia ditandai dengan peralihan ke...",o:["Pembangunan monumen saja","Infrastruktur hijau dan keberlanjutan ekologis","Perluasan lahan pertanian","Pembangunan kawasan industri","Ekspansi perumahan"],a:1,e:"Era kontemporer ditandai peralihan ke infrastruktur hijau, penanganan banjir, RTH perkotaan, dan arsitektur berkelanjutan."},
+{q:"Subak Bali adalah contoh lanskap vernakular yang...",o:["Berbasis teknologi modern","Berbasis kearifan ekologis lokal","Berbasis impor asing","Berbasis industri","Berbasis militer"],a:1,e:"Subak Bali adalah mahakarya lanskap vernakular tertua yang berbasis kearifan ekologis lokal dan spiritual."},
+{q:"Candi Borobudur sebagai lanskap vertikal melambangkan...",o:["Punden berundak dan Gunung Meru","Taman surga","Benteng pertahanan","Pasar tradisional","Pusat perdagangan"],a:0,e:"Candi Borobudur adalah lanskap vertikal (punden berundak) yang melambangkan Gunung Meru, pusat alam semesta."},
+{q:"Taman Sari memiliki terowongan rahasia yang berfungsi sebagai...",o:["Tempat tinggal","Jalur evakuasi","Gudang penyimpanan","Tempat ibadah","Pasar bawah tanah"],a:1,e:"Taman Sari memiliki jalur evakuasi rahasia berupa terowongan untuk keselamatan sultan."},
+{q:"Gua Sunyaragi terbuat dari batu...",o:["Andesit","Marmer","Karang","Granit","Basalt"],a:2,e:"Gua Sunyaragi adalah taman air dari batu karang yang dirancang seperti gua-gua pertapaan."},
+{q:"Kebun Raya Bogor menjadi tonggak sejarah botani dan lanskap...",o:["Ilmiah di Indonesia","Pertanian di Asia","Perikanan di dunia","Peternakan di Nusantara","Kehutanan di Asia Tenggara"],a:0,e:"Kebun Raya Bogor adalah tonggak sejarah botani dan lanskap ilmiah di Indonesia."},
+{q:"Thomas Karsten adalah arsitek...",o:["Indonesia","Belanda","Prancis","Inggris","Jerman"],a:1,e:"Thomas Karsten adalah arsitek Belanda yang membawa konsep Garden City ke Indonesia."},
+{q:"Boulevard Ijen di Malang memiliki pohon peneduh...",o:["Pinus dan cemara","Trembesi atau kenari","Sakura dan maple","Palm dan kelapa","Kaktus dan agave"],a:1,e:"Ijen Boulevard di Malang didesain dengan jalan lebar yang dinaungi pohon trembesi atau kenari."},
+{q:"Era Soekarno menanam pohon-pohon nusantara dengan orientasi...",o:["Acak dan natural","Poros geometri yang tegas","Mengikuti kontur tanah","Sesuai arah angin","Berdasarkan Feng Shui"],a:1,e:"Pohon-pohon nusantara ditanam dengan orientasi poros geometri yang tegas pada era Soekarno."},
+{q:"Material yang digunakan dalam Taman Bali Modern meliputi...",o:["Beton dan kaca","Batu alam kasar dan patung tradisional","Plastik dan fiberglass","Baja dan alumunium","Keramik dan mozaik"],a:1,e:"Taman Bali Modern memadukan tanaman tropis lokal dengan material batu alam kasar dan patung tradisional."},
+{q:"Fokus lanskap Indonesia di Jakarta saat ini berkaitan dengan...",o:["Pembangunan monumen baru","Taman polder, hutan kota, dan rain garden","Pembangunan mall","Ekspansi bandara","Pembangunan stadion"],a:1,e:"Fokus lanskap Jakarta saat ini meliputi taman polder untuk mitigasi banjir, hutan kota, dan sistem rain garden."},
+{q:"Konsep Tri Hita Karana menekankan keseimbangan antara...",o:["Manusia, alam, dan Tuhan","Ekonomi, sosial, dan politik","Seni, budaya, dan teknologi","Pemerintah, rakyat, dan militer","Pendidikan, kesehatan, dan infrastruktur"],a:0,e:"Tri Hita Karana menekankan keseimbangan antara manusia, alam, dan Tuhan."},
+{q:"Sistem Subak membagi ruang menjadi tiga area utama, yaitu...",o:["Pura, permukiman, dan hutan/sumber air","Kantor, rumah, dan sawah","Pasar, sekolah, dan rumah sakit","Benteng, gerbang, dan istana","Toko, warung, dan kios"],a:0,e:"Subak membagi ruang menjadi area suci (pura), area manusia (permukiman), dan area alam (hutan/sumber air)."},
+{q:"Masyarakat Baduy Inal tidak boleh melakukan...",o:["Berladang","Mengubah kontur tanah (tidak ada penggalian)","Beribadah","Berternak","Berburu"],a:1,e:"Rumah-rumah Baduy Dalam tidak boleh mengubah kontur tanah — tidak ada penggalian. Tiang rumah disesuaikan dengan kemiringan tanah menggunakan batu penyangga."},
+{q:"Taman Tropis Modern Indonesia mengeksplorasi tanaman...",o:["Eropa","Tropis lokal","Gurun","Kutub","Pegunungan tinggi"],a:1,e:"Taman Tropis Modern mengeksplorasi tanaman tropis lokal seperti pisang-pisangan, palem, dan heliconia."},
+{q:"IKN (Ibu Kota Nusantara) dirancang dengan konsep forest city yang berarti...",o:["Kota dengan banyak gedung","Kota dengan 65% ruang terbuka hijau","Kota tanpa pohon","Kota industri","Kota perdagangan"],a:1,e:"IKN dirancang dengan konsep forest city, di mana 65% area akan berupa ruang terbuka hijau."},
+{q:"Rekayasa hidrologi era Hindu-Buddha menggunakan struktur...",o:["Pipa PVC","Batu yang presisi","Beton bertulang","Plastik","Keramik"],a:1,e:"Air dialirkan dari mata air pegunungan melalui struktur batu yang presisi pada era Hindu-Buddha."},
+{q:"Lanskap Candi Borobudur dirancang dengan orientasi...",o:["Estetika saja","Astronomis dan geometris","Ekonomi","Politik","Militer"],a:1,e:"Candi Borobudur dirancang dengan presisi geometri dan orientasi astronomis."},
+{q:"Era Pra-Kolonial Nusantara memiliki pandangan bahwa alam bersifat...",o:["Ekonomis","Sakral","Rekreasi","Industri","Politik"],a:1,e:"Masyarakat Nusantara pra-kolonial memandang alam sebagai sesuatu yang sakral."},
+{q:"Gua Sunyaragi melambangkan konsep fana yang berarti...",o:["Keabadian","Ketidakkekalan","Kekuatan","Keindahan","Kekayaan"],a:1,e:"Gua Sunyaragi melambangkan konsep fana (ketidakkekalan) dalam perjalanan spiritual menuju Tuhan."},
+{q:"Taman polder merupakan infrastruktur hijau untuk...",o:["Rekreasi","Mitigasi banjir","Pertanian","Industri","Transportasi"],a:1,e:"Taman polder digunakan untuk mitigasi banjir di perkotaan."},
+{q:"Rain garden berfungsi untuk meresapkan air ke dalam...",o:["Sungai","Tanah","Tangki","Laut","Selokan"],a:1,e:"Rain garden berfungsi untuk meresapkan air hujan ke dalam tanah."},
+{q:"Era kontemporer lanskap Indonesia berkaitan erat dengan...",o:["Pembangunan monumen","Mitigasi ekologis","Perluasan lahan","Ekspansi industri","Pembangunan bandara"],a:1,e:"Era kontemporer ditandai dengan mitigasi ekologis, penanganan banjir, dan arsitektur berkelanjutan."},
+{q:"Made Wijaya mempopulerkan gaya Taman Bali pada akhir abad ke...",o:["18","19","20","21","17"],a:2,e:"Made Wijaya mempopulerkan Taman Bali pada akhir abad ke-20."},
+{q:"Subak Bali diakui UNESCO sebagai...",o:["Situs Warisan Alam","Warisan Budaya Tak Benda","Situs Warisan Dunia","Cagar Biosfer","Warisan Memori Dunia"],a:1,e:"Subak Bali diakui UNESCO sebagai Warisan Budaya Tak Benda pada 2012."},
+{q:"Lanskap era Soekarno bersifat...",o:["Minimalis","Monumental","Abstrak","Fungsional","Dekoratif"],a:1,e:"Lanskap era Soekarno bersifat monumental, seperti Monas, Bundaran HI, dan Gelora Bung Karno."},
+{q:"Kebun Raya Bogor awalnya bergaya...",o:["Prancis Barok","English Landscape Garden","Jepang Zen","Cina Klasik","Italia Renaisans"],a:1,e:"Kebun Raya Bogor awalnya bergaya English Landscape Garden yang mengedepankan padang rumput dan danau buatan."},
+{q:"Thomas Karsten membawa konsep Garden City yang berasal dari...",o:["Prancis","Jerman","Inggris","Belanda","Amerika"],a:2,e:"Konsep Garden City berasal dari Inggris, diperkenalkan oleh Ebenezer Howard."},
+{q:"Taman Sari dibangun oleh Kesultanan...",o:["Cirebon","Yogyakarta","Solo","Banten","Surakarta"],a:1,e:"Taman Sari dibangun oleh Kesultanan Yogyakarta pada pertengahan abad ke-18."},
+{q:"Petirtaan Jolotundo merupakan contoh...",o:["Taman Zen Jepang","Rekayasa hidrologi era Hindu-Buddha","Taman Barok Prancis","Taman Inggris","Taman modern"],a:1,e:"Petirtaan Jolotundo di lereng Gunung Penanggungan adalah contoh rekayasa hidrologi maju pada era Hindu-Buddha."},
+{q:"Zonasi Baduy Dalam bersifat...",o:["Longgar","Ketat dan paling suci","Fleksibel","Modern","Komersial"],a:1,e:"Baduy Dalam adalah zona paling suci dengan aturan sangat ketat."},
+{q:"Hutan larangan di wilayah Baduy berfungsi sebagai daerah...",o:["Berburu","Resapan air","Pertanian","Permukiman","Industri"],a:1,e:"Hutan larangan (hutan titipan) dijaga ketat di area hulu sebagai daerah resapan air."},
+{q:"Candi Borobudur dikelilingi oleh pegunungan yang menjadikannya...",o:["Tempat wisata","Poros kosmis","Pusat perdagangan","Benteng pertahanan","Pasar tradisional"],a:1,e:"Posisi Candi Borobudur dikelilingi pegunungan kembar menjadikannya poros kosmis yang menyatu dengan topografi."},
+{q:"Vila Indische Empire memiliki beranda...",o:["Tertutup","Terbuka","Bawah tanah","Tanpa atap","Berlapis kaca"],a:1,e:"Vila Indische Empire memiliki beranda terbuka untuk beradaptasi dengan iklim tropis."},
+{q:"Gua Sunyaragi terletak di kota...",o:["Yogyakarta","Cirebon","Solo","Semarang","Surabaya"],a:1,e:"Gua Sunyaragi terletak di Cirebon."},
+{q:"Bundaran HI memiliki orientasi...",o:["Natural dan organik","Poros geometri yang tegas","Acak","Melengkung","Spiral"],a:1,e:"Bundaran HI ditanam pohon nusantara dengan orientasi poros geometri yang tegas pada era Soekarno."},
+{q:"Taman Tropis Modern memadukan tanaman lokal dengan material...",o:["Beton dan kaca","Batu alam kasar dan patung tradisional","Plastik","Baja","Alumunium"],a:1,e:"Taman Tropis Modern memadukan tanaman tropis lokal dengan material batu alam kasar dan patung tradisional."},
+{q:"IKN dirancang dengan konsep yang melanjutkan tradisi lanskap...",o:["Kolonial","Berkelanjutan Nusantara","Barat","Modern Eropa","Post-modern"],a:1,e:"IKN melanjutkan tradisi lanskap berkelanjutan Nusantara dengan konsep forest city."},
+{q:"Dalam sistem Subak, distribusi air dilakukan tanpa...",o:["Merusak kontur asli bumi","Menggunakan teknologi","Partisipasi masyarakat","Aturan spiritual","Pengawasan"],a:0,e:"Sistem Subak mendistribusikan air secara gravitasi tanpa merusak kontur asli bumi."},
+{q:"Lanskap vernakular Nusantara diterapkan...",o:["Setelah kemerdekaan","Jauh sebelum arsitek lanskap modern lahir","Pada era kolonial","Pada abad 21","Pada era digital"],a:1,e:"Lanskap vernakular Nusantara diterapkan jauh sebelum arsitek lanskap modern lahir."},
+{q:"Kolam-kolam di Taman Sari memiliki fungsi rekreasional dan...",o:["Ekonomi","Filosofis sufistik","Militer","Politik","Industri"],a:1,e:"Kolam-kolam Taman Sari memiliki makna filosofis sufistik mengenai perjalanan jiwa."},
+{q:"Era Hindu-Buddha membawa konsep lanskap dari...",o:["Cina","Jepang","India","Persia","Mesir"],a:2,e:"Masuknya pengaruh India membawa konsep tata ruang makrokosmos ke Nusantara."},
+{q:"Taman Tropis Modern Indonesia mengeksplorasi tanaman...",o:["Eropa","Tropis lokal","Gurun","Kutub","Pegunungan"],a:1,e:"Taman Tropis Modern mengeksplorasi tanaman tropis lokal."},
+{q:"Fokus lanskap kontemporer berkaitan dengan penanganan...",o:["Monumen","Banjaj dan RTH perkotaan","Pertanian","Industri","Bandara"],a:1,e:"Fokus lanskap kontemporer berkaitan dengan mitigasi ekologis, penanganan banjir, dan RTH perkotaan."}
+];
+
+// Bab 2: Sejarah Lanskap Eropa (100 soal)
+const bankBab2=[
+{q:"Sejarah lanskap Eropa berayun antara dominasi manusia atas alam dan...",o:["Apresiasi romantis terhadap alam liar","Penaklukan alam secara total","Pengabaian alam","Destruksi alam","Eksploitasi alam"],a:0,e:"Sejarah lanskap Eropa adalah pendulum antara dominasi manusia atas alam (geometri ketat) dan apresiasi romantis terhadap alam liar (naturalisme)."},
+{q:"Genius Loci dalam lanskap Yunani Kuno berarti...",o:["Dewa langit","Roh tempat","Sungai suci","Gunung keramat","Hutan belantara"],a:1,e:"Genius Loci berarti roh tempat — konsep bahwa setiap tempat memiliki roh atau karakter spiritualnya sendiri."},
+{q:"Kuil-kuil Yunani Kuno dibangun dengan menyesuaikan...",o:["Garis lurus geometris","Kontur bukit dan tebing","Grid kota","Pola persegi","Bentuk lingkaran"],a:1,e:"Kuil-kuil Yunani tidak memaksakan bentuk pada alam, melainkan diselaraskan dengan kontur alami perbukitan dan tebing."},
+{q:"Bangsa Romawi mempopulerkan taman Peristyle yang berupa...",o:["Taman kering","Taman halaman dalam yang dikelilingi pilar","Taman vertikal","Taman gantung","Taman batu"],a:1,e:"Peristyle adalah taman halaman dalam berbentuk persegi panjang yang dikelilingi deretan pilar (colonnade)."},
+{q:"Villa Rustica Romawi memiliki...",o:["Taman kering","Terasering dan saluran air (akuaduk)","Taman Zen","Taman formal Prancis","Taman tropis"],a:1,e:"Villa Rustica adalah perkebunan luas Romawi dengan terasering dan saluran air (akuaduk)."},
+{q:"Hortus Conclusus adalah taman...",o:["Terbuka","Tertutup di dalam tembok biara atau kastel","Berjalan","Kering","Apung"],a:1,e:"Hortus Conclusus adalah taman tertutup (enclosed garden) di dalam tembok biara atau kastel pada Abad Pertengahan."},
+{q:"Fungsi Hortus Conclusus bersifat...",o:["Rekreasional","Utilitarian (tanaman obat, sayuran, buah)","Militer","Politik","Komersial"],a:1,e:"Hortus Conclusus bersifat utilitarian untuk menanam tanaman obat, sayuran, dan buah."},
+{q:"Era Renaisans Italia berpusat di...",o:["Paris dan London","Florence dan Roma","Berlin dan Wina","Madrid dan Lisboa","Amsterdam dan Brussel"],a:1,e:"Era Renaisans Italia berpusat di Florence dan Roma pada abad 15-16."},
+{q:"Taman Renaisans Italia dirancang dengan...",o:["Gaya naturalis","Desain geometris, simetris, dan proporsi matematika","Gaya abstrak","Gaya minimalis","Gaya organik"],a:1,e:"Taman Renaisans Italia memiliki desain sangat geometris, simetris, dan menggunakan proporsi matematika."},
+{q:"Villa d'Este terkenal karena...",o:["Taman keringnya","Permainan air mancur yang spektakuler","Taman batu","Taman tropis","Taman formal"],a:1,e:"Villa d'Este terkenal dengan permainan air mancur yang spektakuler, menggunakan rekayasa hidrologi gravitasi."},
+{q:"Jardin à la Française dipelopori oleh...",o:["Lancelot Brown","André Le Nôtre","William Kent","Thomas Karsten","Ebenezer Howard"],a:1,e:"Jardin à la Française dipelopori oleh André Le Nôtre di bawah Raja Louis XIV."},
+{q:"Taman Versailles adalah contoh agung dari gaya...",o:["English Landscape Garden","Jardin à la Française","Taman Renaisans Italia","Taman Zen Jepang","Taman Cina"],a:1,e:"Versailles adalah contoh paling agung dari Jardin à la Français."},
+{q:"Parter dalam taman Barok Prancis adalah...",o:["Danau buatan","Pola geometris tanaman menyerupai karpet","Jalan setapak","Terasering","Dinding penahan tanah"],a:1,e:"Parter adalah pola sulur geometris yang rumit menyerupai karpet dalam taman Barok Prancis."},
+{q:"English Landscape Garden muncul sebagai reaksi terhadap...",o:["Taman Renaisans Italia","Gaya Prancis yang kaku (Jardin à la Française)","Taman Cina","Taman Jepang","Taman Hortus Conclusus"],a:1,e:"English Landscape Garden muncul sebagai reaksi penolakan terhadap gaya Prancis yang kaku."},
+{q:"Lancelot 'Capability' Brown adalah tokoh penting dalam...",o:["Taman Barok Prancis","English Landscape Garden","Taman Renaisans Italia","Taman Zen Jepang","Taman Cina"],a:1,e:"Lancelot 'Capability' Brown adalah tokoh utama English Landscape Garden pada Abad 18."},
+{q:"Ha-ha Wall adalah...",o:["Taman kering","Dinding penahan tanah di dalam parit tersembunyi","Air mancur","Paviliun","Jembatan"],a:1,e:"Ha-ha Wall adalah dinding penahan tanah yang dibangun di dalam parit tersembunyi, mencegah hewan ternak masuk tanpa menghalangi pemandangan."},
+{q:"Birkenhead Park di Inggris menginspirasi...",o:["Versailles","Central Park di New York","Summer Palace Beijing","Taman Sari Yogyakarta","Kebun Raya Bogor"],a:1,e:"Birkenhead Park di Inggris menginspirasi Central Park di New York."},
+{q:"Revolusi Industri memunculkan kebutuhan akan...",o:["Taman pribadi","Taman Publik untuk mengatasi polusi kota","Taman keraton","Taman zen","Taman tropis"],a:1,e:"Revolusi Industri memunculkan kebutuhan akan Taman Publik untuk mengatasi polusi dan sumpeknya kota."},
+{q:"Taman Eropa saat ini berfokus pada...",o:["Geometri ketat","Ekologi, post-industrial park, dan infrastruktur hijau","Monumentalisme","Formalitas","Dekorasi saja"],a:1,e:"Saat ini, lanskap Eropa berfokus pada ekologi, post-industrial park, dan infrastruktur hijau."},
+{q:"Post-industrial park adalah...",o:["Taman di kawasan industri baru","Mengubah bekas pabrik menjadi taman","Taman untuk industri","Taman dengan mesin","Taman futuristik"],a:1,e:"Post-industrial park adalah taman yang mengubah bekas pabrik/industri menjadi taman publik."},
+{q:"Akuaduk Romawi berfungsi untuk...",o:["Transportasi","Mengalirkan air dari pegunungan ke taman-taman vila","Pertahanan","Pertanian saja","Perdagangan"],a:1,e:"Akuaduk adalah saluran air raksasa yang memungkinkan air dialirkan dari pegunungan ke taman-taman vila (Villa Rustica)."},
+{q:"Colonnade dalam taman Peristyle Romawi adalah...",o:["Kolam air","Deretan pilar yang mengelilingi taman","Jalan setapak","Terasering","Air mancur"],a:1,e:"Peristyle adalah taman halaman dalam yang dikelilingi deretan pilar (colonnade)."},
+{q:"Hortus Conclusus secara filosofis melambangkan...",o:["Kekuasaan raja","Taman Eden yang terlindung dari dunia luar","Keindahan alam liar","Kekuatan militer","Kemakmuran ekonomi"],a:1,e:"Hortus Conclusus melambangkan Taman Eden yang terlindung dari dunia luar yang liar dan berbahaya."},
+{q:"Terasering dalam taman Renaisans Italia membutuhkan...",o:["Desain natural","Perhitungan struktur dinding penahan tanah (retaining wall) yang kuat","Material plastik","Teknologi modern","Pompa listrik"],a:1,e:"Terasering membutuhkan perhitungan struktur dinding penahan tanah (retaining wall) yang kuat."},
+{q:"Rekayasa air mancur di Villa d'Este menggunakan prinsip...",o:["Pompa listrik","Hidrologi gravitasi","Energi surya","Tenaga angin","Mesin uap"],a:1,e:"Villa d'Este menggunakan kejeniusan rekayasa hidrologi gravitasi tanpa pompa listrik."},
+{q:"Organ air di Villa d'Este bisa menghasilkan nada musik berkat...",o:["Listrik","Tekanan hidrolik","Angin","Matahari","Api"],a:1,e:"Organ air di Villa d'Este menghasilkan nada musik berkat tekanan hidrolik."},
+{q:"Cut and fill dalam taman Barok Prancis adalah proses...",o:["Menanam pohon","Galian dan timbunan tanah dalam volume raksasa","Membuat air mancur","Membangun paviliun","Menanam bunga"],a:1,e:"Cut and fill adalah proses galian dan timbunan tanah dalam volume raksasa untuk meratakan lahan."},
+{q:"Trompe l'oeil dalam lanskap Barok Prancis adalah...",o:["Teknik melukis","Ilusi optis dengan distorsi visual","Teknik menanam","Teknik irigasi","Teknik bangunan"],a:1,e:"Trompe l'oeil adalah ilusi optis di mana kolam dan jalan setapak yang jauh dibuat lebih lebar/panjang sehingga taman terlihat tidak berujung."},
+{q:"Rolling hills dalam English Landscape Garden adalah...",o:["Bukit curam","Padang rumput yang bergelombang","Gunung tinggi","Lembah dalam","Dataran tinggi"],a:1,e:"Rolling hills adalah padang rumput yang bergelombang, direkayasa dengan pemodelan kontur yang halus."},
+{q:"William Kent adalah tokoh dalam pengembangan...",o:["Taman Barok Prancis","English Landscape Garden","Taman Renaisans Italia","Taman Zen Jepang","Taman Cina"],a:1,e:"William Kent bersama Lancelot Brown menciptakan gaya English Landscape Garden."},
+{q:"Yunani Kuno memanfaatkan akustik alami lanskap cekung untuk...",o:["Pertanian","Membangun teater terbuka berskala besar","Pertahanan","Perdagangan","Transportasi"],a:1,e:"Orang Yunani memanfaatkan akustik alami lanskap cekung untuk membangun teater terbuka berskala besar."},
+{q:"Sacred groves dalam budaya Yunani Kuno adalah...",o:["Kebun sayuran","Hutan sakral","Hutan produksi","Hutan kota","Hutan industri"],a:1,e:"Sacred groves (hutan sakral) adalah area hutan yang dianggap suci dalam budaya Yunani Kuno."},
+{q:"Agora dalam tata ruang Yunani Kuno adalah...",o:["Kuil","Ruang publik","Taman pribadi","Benteng","Pelabuhan"],a:1,e:"Agora adalah ruang publik dalam tata ruang Yunani Kuno, dimodelkan dengan menyesuaikan kontur alami perbukitan."},
+{q:"Taman Renaisans Italia tidak lagi tertutup melainkan...",o:["Berada di bawah tanah","Terbuka dan menghadap ke pemandangan (belvedere)","Berada di dalam benteng","Berada di atas air","Berada di dalam gua"],a:1,e:"Taman Renaisans Italia terbuka dan menghadap ke pemandangan (belvedere)."},
+{q:"Visual aksis dalam taman Renaisans Italia adalah...",o:["Jalan melengkung","Prinsip perspektif satu titik hilang","Jalan berputar","Jalan tanpa arah","Jalan tersembunyi"],a:1,e:"Visual aksis menerapkan prinsip perspektif satu titik hilang yang menghubungkan bangunan vila dengan lanskap sekitarnya."},
+{q:"Villa d'Este terletak di...",o:["Paris","Tivoli, dekat Roma","London","Florence","Venesia"],a:1,e:"Villa d'Este terletak di Tivoli, dekat Roma, Italia."},
+{q:"André Le Nôtre bekerja di bawah Raja...",o:["Henry VIII","Louis XIV","Napoleon","Charlemagne","Francois I"],a:1,e:"André Le Nôtre merancang taman di bawah Raja Louis XIV dari Prancis."},
+{q:"Jardin à la Française menunjukkan...",o:["Kekuatan absolut raja dan dominasi manusia atas alam","Kebebasan alam","Keindahan natural","Kesederhanaan","Kerendahan hati"],a:0,e:"Jardin à la Française dirancang dalam skala raksasa yang datar untuk menunjukkan kekuatan absolut raja."},
+{q:"Kanal air dalam taman Barok Prancis berbentuk...",o:["Berkelok-kelok","Simetris sempurna","Asimetris","Abstrak","Organik"],a:1,e:"Kanal air dalam taman Barok Prancis berbentuk simetris sempurna."},
+{q:"Naturalisme buatan dalam English Landscape Garden berarti...",o:["Alam dibiarkan liar","Taman terlihat seperti alam liar padahal direkayasa","Taman alami tanpa campur tangan","Taman yang rusak","Taman tanpa desain"],a:1,e:"Naturalisme buatan: taman dirancang agar terlihat seperti alam liar, padahal semuanya direkayasa."},
+{q:"Ha-ha Wall mencegah... masuk ke taman",o:["Manusia","Hewan ternak","Air","Angin","Cahaya"],a:1,e:"Ha-ha Wall mencegah hewan ternak masuk ke taman tanpa menghalangi pemandangan."},
+{q:"Central Park di New York terinspirasi dari...",o:["Versailles","Birkenhead Park di Inggris","Summer Palace","Taman Sari","Kebun Raya Bogor"],a:1,e:"Central Park di New York terinspirasi dari Birkenhead Park di Inggris."},
+{q:"Era Klasik Eropa meliputi peradaban...",o:["Yunani dan Mesir","Yunani dan Romawi","Romawi dan Mesir","Mesir dan Persia","Yunani dan Persia"],a:1,e:"Era Klasik Eropa meliputi peradaban Yunani dan Romawi."},
+{q:"Abad Pertengahan Eropa didominasi oleh pengaruh...",o:["Pemerintah","Gereja","Pedagang","Militer","Petani"],a:1,e:"Abad Pertengahan didominasi oleh pengaruh gereja dalam perancangan taman."},
+{q:"Renaisans Italia terjadi pada abad...",o:["13-14","15-16","17-18","19-20","11-12"],a:1,e:"Renaisans Italia terjadi pada Abad 15-16."},
+{q:"Barok Prancis terjadi pada abad...",o:["15","16","17","18","19"],a:2,e:"Era Barok Prancis terjadi pada Abad 17."},
+{q:"English Landscape Garden muncul pada abad...",o:["16","17","18","19","20"],a:2,e:"English Landscape Garden muncul pada Abad 18."},
+{q:"Terasering dalam taman Renaisans Italia diperlukan karena topografi Italia...",o:["Datar","Didominasi perbukitan","Bergunung tinggi","Berawa","Bergurun"],a:1,e:"Topografi Italia didominasi perbukitan, sehingga diperlukan terasering."},
+{q:"Villa d'Este memiliki lebih dari... air mancur",o:["50","100","300","500","1000"],a:3,e:"Villa d'Este memiliki lebih dari 500 air mancur."},
+{q:"Villa d'Este ditetapkan sebagai Situs Warisan Dunia...",o:["WWF","UNESCO","Greenpeace","WHO","FAO"],a:1,e:"Villa d'Este ditetapkan sebagai Situs Warisan Dunia UNESCO."},
+{q:"Aksis utama dalam taman Barok Prancis adalah...",o:["Jalan melengkung","Poros utama lurus yang membentang menembus cakrawala","Jalan tersembunyi","Jalan berputar","Jalan berliku"],a:1,e:"Aksis utama adalah poros lurus yang membentang menembus cakrawala."},
+{q:"Dari istana Versailles, taman terlihat...",o:["Sangat kecil","Tidak berujung","Berakhir di tengah","Tidak teratur","Sangat sempit"],a:1,e:"Berkat trompe l'oeil, dari istana taman terlihat tidak berujung."},
+{q:"Ha-ha Wall dibangun di dalam...",o:["Bukit","Parit tersembunyi","Sungai","Danau","Hutan"],a:1,e:"Ha-ha Wall adalah dinding penahan tanah yang dibangun di dalam parit tersembunyi."},
+{q:"Danau dalam English Landscape Garden berbentuk...",o:["Persegi","Berkelok-kelok (tidak simetris)","Segitiga","Lingkaran sempurna","Bujur sangkar"],a:1,e:"Danau dalam English Landscape Garden berbentuk berkelok-kelok dan tidak simetris."},
+{q:"Kelompok pohon dalam English Landscape Garden ditata secara...",o:["Simetris","Tidak teratur","Geometris","Linear","Grid"],a:1,e:"Kelompok pohon dalam English Landscape Garden ditata secara tidak teratur, meniru alam."},
+{q:"Grading dalam English Landscape Garden adalah...",o:["Pemberian nilai","Pemodelan kontur yang halus untuk menciptakan rolling hills","Pemotongan pohon","Penggalian tanah","Peninggian tanah"],a:1,e:"Grading adalah pemodelan kontur yang halus untuk menciptakan padang rumput bergelombang."},
+{q:"Post-industrial park mengubah... menjadi taman",o:["Hutan","Bekas pabrik","Sungai","Gunung","Pantai"],a:1,e:"Post-industrial park mengubah bekas pabrik/area industri menjadi taman."},
+{q:"Infrastruktur hijau dalam lanskap modern Eropa mencakup...",o:["Beton dan aspal","Elemen alami yang berfungsi ekologis","Baja dan kaca","Plastik","Keramik"],a:1,e:"Infrastruktur hijau mencakup elemen alami yang berfungsi ekologis dalam lanskap urban."},
+{q:"Bangsa Romawi dikenal sebagai insinyur... yang ulung",o:["Arsitek","Sipil","Militer","Nuklir","Kimia"],a:1,e:"Bangsa Romawi adalah insinyur sipil yang ulung."},
+{q:"Hortus Conclusus berbentuk...",o:["Bundar","Kotak-kotak geometris","Segitiga","Berkelok","Tidak beraturan"],a:1,e:"Hortus Conclusus berbentuk kotak-kotak geometris yang sangat fungsional."},
+{q:"Hortus Conclusus dikelilingi oleh...",o:["Pagar rendah","Tembok tinggi berbatu","Air","Pohon","Semak"],a:1,e:"Hortus Conclusus dikelilingi oleh tembok tinggi berbatu di dalam kastil atau biara."},
+{q:"Renaisans Italia menerapkan prinsip proporsi...",o:["Acak","Visual dan rekayasa mekanika","Minimal","Maksimal","Tidak terukur"],a:1,e:"Renaisans Italia menerapkan perhitungan proporsi visual dan rekayasa mekanika yang kompleks."},
+{q:"Retaining wall dalam taman Renaisans adalah...",o:["Dinding dekoratif","Dinding penahan tanah","Dinding batu bata","Dinding kaca","Dinding kayu"],a:1,e:"Retaining wall adalah dinding penahan tanah yang diperlukan untuk terasering."},
+{q:"Mekanika air mancur di Villa d'Este dihitung berdasarkan...",o:["Kecepatan angin","Elevasi dan tekanan air","Suhu udara","Kelembapan","Arah matahari"],a:1,e:"Mekanika air mancur dihitung berdasarkan elevasi dan tekanan air menggunakan prinsip gravitasi."},
+{q:"Skala proyek Versailles membutuhkan proses... dalam volume raksasa",o:["Penanaman","Cut and fill","Pengecatan","Pemasangan lampu","Pembangunan tembok"],a:1,e:"Versailles membutuhkan proses cut and fill (galian dan timbunan tanah) dalam volume raksasa."},
+{q:"Lahan dalam taman Barok Prancis dibagi menjadi...",o:["Area acak","Parter (pola sulur geometris)","Area natural","Area terbuka","Area tertutup"],a:1,e:"Lahan dibagi menjadi parter — pola sulur geometris yang rumit menyerupai karpet."},
+{q:"Ilusi optis dalam taman Barok dibuat dengan perhitungan...",o:["Akustik","Distorsi visual","Termal","Magnetik","Gravitasi"],a:1,e:"Ilusi optis (trompe l'oeil) menggunakan perhitungan distorsi visual."},
+{q:"English Landscape Garden menghilangkan...",o:["Air","Tembok pembatas","Pohon","Rumput","Batu"],a:1,e:"English Landscape Garden menghilangkan tembok pembatas, menggunakan Ha-ha wall atau parit tersembunyi."},
+{q:"Lancelot Brown mendesain taman agar terlihat...",o:["Geometris","Seperti alam liar","Simetris","Formal","Monumental"],a:1,e:"Lancelot Brown mendesain taman agar terlihat seperti alam liar, padahal semuanya direkayasa."},
+{q:"Revolusi Industri memunculkan masalah... di kota",o:["Keindahan","Polusi dan kesumpekan","Kesuburan","Kesejukan","Ketenangan"],a:1,e:"Revolusi Industri memunculkan kebutuhan akan Taman Publik untuk mengatasi polusi dan sumpeknya kota."},
+{q:"Taman publik pertama yang menginspirasi Central Park adalah...",o:["Versailles","Birkenhead Park","Summer Palace","Taman Sari","Kebun Raya Bogor"],a:1,e:"Birkenhead Park di Inggris menginspirasi Central Park di New York."},
+{q:"Era Modern lanskap Eropa berfokus pada...",o:["Geometri ketat","Ekologi dan keberlanjutan","Monumentalisme","Formalitas","Dekorasi"],a:1,e:"Lanskap Eropa modern berfokus pada ekologi, post-industrial park, dan infrastruktur hijau."},
+{q:"Genius Loci adalah konsep dari peradaban...",o:["Romawi","Yunani Kuno","Mesir","Persia","Cina"],a:1,e:"Genius Loci (roh tempat) adalah konsep dari Yunani Kuno."},
+{q:"Kuil Yunani dibangun tidak untuk mendominasi alam, melainkan...",o:["Untuk menaklukkan alam","Diselaraskan dengan kontur bukit dan tebing","Untuk memperluas lahan","Untuk pertahanan","Untuk perdagangan"],a:1,e:"Kuil Yunani diselaraskan dengan kontur bukit dan tebing, tidak mendominasi alam."},
+{q:"Peristyle adalah taman yang dikelilingi...",o:["Air","Deretan pilar (colonnade)","Tembok","Pohon","Batu"],a:1,e:"Peristyle adalah taman halaman dalam yang dikelilingi deretan pilar (colonnade)."},
+{q:"Villa Rustica memiliki... dan saluran air",o:["Taman kering","Terasering","Taman Zen","Taman formal","Taman tropis"],a:1,e:"Villa Rustica memiliki terasering dan saluran air (akuaduk)."},
+{q:"Akuaduk Romawi memungkinkan air dialirkan dari...",o:["Laut ke daratan","Pegunungan ke taman-taman vila","Sungai ke danau","Danau ke sungai","Sumur ke kolam"],a:1,e:"Akuaduk memungkinkan air dialirkan dari pegunungan ke taman-taman vila."},
+{q:"Hortus Conclusus berada di dalam...",o:["Hutan","Tembok biara atau kastel","Gunung","Lembah","Pantai"],a:1,e:"Hortus Conclusus berada di dalam tembok biara atau kastel."},
+{q:"Hortus Conclusus berfungsi untuk menanam tanaman...",o:["Hias","Obat, sayuran, dan buah","Industri","Eksperimen","Langka"],a:1,e:"Hortus Conclusus berfungsi untuk menanam tanaman obat, sayuran, dan buah."},
+{q:"Taman Renaisans Italia menghadap ke...",o:["Dinding","Pemandangan (belvedere)","Langit","Lantai","Atap"],a:1,e:"Taman Renaisans Italia terbuka dan menghadap ke pemandangan (belvedere)."},
+{q:"Proporsi matematika dalam taman Renaisans menciptakan...",o:["Kekacauan","Presisi dan harmoni visual","Ketidakteraturan","Asimetri","Abstraksi"],a:1,e:"Proporsi matematika dalam taman Renaisans menciptakan presisi dan harmoni visual."},
+{q:"Villa d'Este memamerkan kejeniusan rekayasa...",o:["Listrik","Hidrologi gravitasi","Nuklir","Termal","Magnetik"],a:1,e:"Villa d'Este memamerkan kejeniusan rekayasa hidrologi gravitasi."},
+{q:"Jardin à la Française menunjukkan kekuatan...",o:["Alam","Absolut raja","Rakyat","Gereja","Pedagang"],a:1,e:"Jardin à la Française dirancang untuk menunjukkan kekuatan absolut raja."},
+{q:"Parter dalam taman Barok adalah pola...",o:["Natural","Sulur geometris yang rumit menyerupai karpet","Abstrak","Minimalis","Organik"],a:1,e:"Parter adalah pola sulur geometris yang rumit menyerupai karpet."},
+{q:"English Landscape Garden merupakan reaksi penolakan terhadap...",o:["Taman Renaisans","Gaya Prancis yang kaku","Taman Cina","Taman Jepang","Taman Hortus Conclusus"],a:1,e:"English Landscape Garden muncul sebagai reaksi penolakan terhadap gaya Prancis yang kaku."},
+{q:"Ha-ha Wall adalah inovasi... paling brilian di era Romantik",o:["Hidrologi","Struktural","Listrik","Termal","Akustik"],a:1,e:"Ha-ha Wall adalah inovasi struktural paling brilian di era Romantik."},
+{q:"Dari kejauhan, Ha-ha Wall membuat lanskap terlihat...",o:["Terbagi","Menyatu tanpa halangan fisik","Terbatas","Sempit","Tertutup"],a:1,e:"Dari kejauhan, lanskap terlihat menyatu tanpa adanya halangan fisik atau pagar."},
+{q:"Birkenhead Park terletak di...",o:["Prancis","Inggris","Italia","Jerman","Belanda"],a:1,e:"Birkenhead Park terletak di Inggris."},
+{q:"Post-industrial park mengubah bekas... menjadi taman",o:["Rumah","Pabrik","Sekolah","Rumah sakit","Toko"],a:1,e:"Post-industrial park mengubah bekas pabrik menjadi taman."},
+{q:"Infrastruktur hijau dalam lanskap modern berfungsi untuk...",o:["Dekorasi saja","Keberlanjutan ekologis","Hiburan saja","Ekonomi","Politik"],a:1,e:"Infrastruktur hijau berfungsi untuk keberlanjutan ekologis."},
+{q:"Era Klasik Eropa meletakkan dasar bagi...",o:["Seni lukis","Ilmu ukur tanah dan struktur","Musik","Sastra","Filsafat"],a:1,e:"Era Klasik meletakkan dasar bagi ilmu ukur tanah dan struktur yang masih relevan hingga saat ini."},
+{q:"Teater terbuka Yunani memanfaatkan... alami dari lanskap cekung",o:["Cahaya","Akustik","Angin","Air","Tanah"],a:1,e:"Teater terbuka Yunani memanfaatkan akustik alami dari lanskap cekung."},
+{q:"Renaisans Italia terjadi pada abad...",o:["13-14","15-16","17-18","19-20","11-12"],a:1,e:"Renaisans Italia terjadi pada Abad 15-16."},
+{q:"Perspektif satu titik hilang dalam taman Renaisans disebut...",o:["Jiejing","Visual aksis","Shakkei","Ma","Miegakure"],a:1,e:"Visual aksis menerapkan prinsip perspektif satu titik hilang."},
+{q:"Dinding penahan tanah dalam bahasa Inggris disebut...",o:["Garden wall","Retaining wall","Parter wall","Ha-ha wall","Castle wall"],a:1,e:"Dinding penahan tanah disebut retaining wall."},
+{q:"Organ air di Villa d'este menghasilkan nada berkat...",o:["Angin","Tekanan hidrolik","Listrik","Matahari","Api"],a:1,e:"Organ air menghasilkan nada berkat tekanan hidrolik."},
+{q:"Versailles terletak di...",o:["Italia","Prancis","Inggris","Jerman","Spanyol"],a:1,e:"Versailles terletak di Prancis, dirancang oleh André Le Nôtre."},
+{q:"Cut and fill adalah proses... tanah",o:["Penanaman","Galian dan timbunan","Pemadatan","Pengeringan","Pengirigasian"],a:1,e:"Cut and fill adalah proses galian dan timbunan tanah."},
+{q:"Trompe l'oeil berarti...",o:["Taman kecil","Ilusi optis (menipu mata)","Taman besar","Taman indah","Taman kering"],a:1,e:"Trompe l'oeil adalah ilusi optis yang menipu mata."},
+{q:"Rolling lawns dalam English Landscape Garden adalah...",o:["Lapangan datar","Padang rumput bergulung","Lapangan sepak bola","Lapangan tenis","Lapangan golf"],a:1,e:"Rolling lawns adalah padang rumput bergulung/bergelombang."},
+{q:"Naturalisme buatan berarti taman... padahal direkayasa",o:["Terlihat seperti alam liar","Terlihat geometris","Terlihat modern","Terlihat kuno","Terlihat abstrak"],a:0,e:"Naturalisme buatan: taman terlihat seperti alam liar, padahal semuanya direkayasa."},
+{q:"Ha-ha Wall dibangun untuk mencegah... masuk ke taman",o:["Manusia","Hewan ternak","Air hujan","Angin kencang","Cahaya matahari"],a:1,e:"Ha-ha Wall mencegah hewan ternak masuk ke taman tanpa menghalangi pemandangan."},
+{q:"Central Park terinspirasi dari taman di...",o:["Prancis","Inggris (Birkenhead Park)","Italia","Jerman","Belanda"],a:1,e:"Central Park terinspirasi dari Birkenhead Park di Inggris."}
+];
+
+// Bab 3: Sejarah Lanskap Cina (100 soal)
+const bankBab3=[
+{q:"Lanskap Cina adalah salah satu tradisi tertua yang paling tidak terputus, berkembang lebih dari...",o:["1.000 tahun","2.000 tahun","3.000 tahun","500 tahun","100 tahun"],a:2,e:"Lanskap Cina adalah tradisi tertua yang tidak terputus, berkembang lebih dari 3.000 tahun."},
+{q:"Esensi lanskap Cina adalah...",o:["Menaklukkan alam","Meniru dan menyatu dengan ritme kosmis alam","Mengabaikan alam","Menghancurkan alam","Mengisolasi alam"],a:1,e:"Esensi lanskap Cina bukan menaklukkan alam, melainkan meniru dan menyatu dengan ritme kosmis alam."},
+{q:"Taoisme menekankan harmoni dengan...",o:["Manusia","Dao (jalan alam)","Negara","Raja","Militer"],a:1,e:"Taoisme menekankan harmoni dengan Dao (jalan alam)."},
+{q:"Yin dan Yang dalam lanskap Cina mewakili keseimbangan antara...",o:["Siang dan malam","Unsur berlawanan: air (Yin) dan batu (Yang)","Kaya dan miskin","Panas dan dingin","Siang dan malam"],a:1,e:"Yin dan Yang: air (Yin: lembut, dinamis) dan batu/gunung (Yang: keras, statis)."},
+{q:"Feng Shui secara harfiah berarti...",o:["Api dan Air","Angin dan Air","Tanah dan Batu","Matahari dan Bulan","Bumi dan Langit"],a:1,e:"Feng Shui secara harfiah berarti 'Angin dan Air'."},
+{q:"Qi dalam Feng Shui adalah...",o:["Angin","Energi kehidupan","Air","Api","Tanah"],a:1,e:"Qi adalah energi kehidupan yang perlu bersirkulasi dengan baik."},
+{q:"Dalam Feng Shui, bangunan diposisikan terlindung oleh... di bagian utara",o:["Air","Gunung/bukit","Pohon","Batu","Laut"],a:1,e:"Bangunan terlindung oleh gunung/bukit di bagian utara (menahan angin dingin) dan menghadap air di selatan."},
+{q:"Konfusianisme memberikan... pada elemen buatan manusia dalam taman Cina",o:["Kebebasan","Struktur sosial dan hierarki","Kekacauan","Minimalisme","Abstraksi"],a:1,e:"Konfusianisme memberikan struktur sosial dan hierarki pada elemen buatan manusia dalam taman."},
+{q:"Taman Kekaisaran Cina dibangun dengan skala...",o:["Kecil","Masif dan megah","Minimalis","Abstrak","Sederhana"],a:1,e:"Taman Kekaisaran berskala sangat masif dan megah."},
+{q:"Summer Palace (Yiheyuan) terletak di...",o:["Shanghai","Beijing","Guangzhou","Nanjing","Suzhou"],a:1,e:"Summer Palace (Yiheyuan) terletak di Beijing."},
+{q:"Chengde Mountain Resort berfungsi sebagai...",o:["Pusat perdagangan","Tempat pelarian kaisar dari panasnya ibu kota","Benteng militer","Pasar","Pelabuhan"],a:1,e:"Chengde Mountain Resort berfungsi sebagai tempat pelarian kaisar dari urusan politik dan panasnya ibu kota."},
+{q:"Mitologi Tiga Pulau Dewa merepresentasikan...",o:["Gunung Meru","Gunung Penglai — pulau mistis para dewa","Gunung Olympus","Gunung Fuji","Gunung Sinai"],a:1,e:"Tiga pulau merepresentasikan Gunung Penglai, pulau mistis tempat tinggal para dewa dalam mitologi Daoisme."},
+{q:"Baxian dalam mitologi Cina adalah...",o:["Tujuh dewa","Delapan Dewa","Sembilan dewa","Lima dewa","Sepuluh dewa"],a:1,e:"Baxian adalah Delapan Dewa dalam mitologi Daoisme."},
+{q:"Taman Pribadi Kaum Terpelajar berkembang pesat di wilayah...",o:["Utara Cina (Beijing)","Selatan Cina (Jiangnan/Suzhou)","Barat Cina","Timur laut","Pusat Cina"],a:1,e:"Taman Pribadi berkembang pesat di wilayah selatan (Jiangnan), khususnya Suzhou."},
+{q:"Konsep Mikrokosmos dalam taman sarjana berarti...",o:["Taman besar","Taman sebagai miniatur alam semesta","Taman kecil saja","Taman tanpa air","Taman tanpa batu"],a:1,e:"Konsep Mikrokosmos: taman adalah miniatur alam semesta — gunung besar dari beberapa batu, samudra dari kolam kecil."},
+{q:"Batu Taihu berasal dari...",o:["Gunung Tai","Danau Tai","Sungai Tai","Laut Tai","Gua Tai"],a:1,e:"Batu Taihu adalah batu kapur dari dasar Danau Tai yang terkikis air secara alami."},
+{q:"Batu Taihu dihargai karena bentuknya yang...",o:["Simetris","Aneh (grotesque) dengan lubang-lubang rumit","Sederhana","Halus","Bulat sempurna"],a:1,e:"Batu Taihu dihargai karena bentuknya yang aneh (grotesque) dengan lubang-lubang rumit akibat kikisan air."},
+{q:"Dalam budaya Cina, roh jahat dipercaya hanya bisa berjalan...",o:["Berkelok","Lurus","Melingkar","Mundur","Melompat"],a:1,e:"Roh jahat dipercaya hanya bisa berjalan lurus, sehingga jalan dibuat berkelok."},
+{q:"Jalan berkelok dalam taman Cina berfungsi untuk...",o:["Mempercepat langkah","Memperlambat langkah dan memaksa melihat dari berbagai sudut","Menyembunyikan taman","Menghalangi pengunjung","Memperindah taman"],a:1,e:"Jalan berkelok memperlambat langkah dan memaksa pengunjung melihat taman dari berbagai sudut."},
+{q:"Jiejing (Borrowed Scenery) adalah teknik...",o:["Menanam pohon","Meminjam pemandangan di luar taman","Membangun tembok","Menggali kolam","Membuat air mancur"],a:1,e:"Jiejing adalah teknik membingkai pemandangan luar (pagoda, gunung) seolah menjadi bagian taman."},
+{q:"Moon Gate dalam taman Cina digunakan untuk...",o:["Menahan air","Membingkai pemandangan luar","Menahan angin","Menyimpan batu","Menanam pohon"],a:1,e:"Moon Gate (pintu berbentuk bulan) digunakan untuk membingkai pemandangan luar sebagai bagian taman."},
+{q:"Taman sarjana Cina dihindari penanaman yang terlalu...",o:["Alami","Simetris dan beraneka warna","Abstrak","Minimalis","Organik"],a:1,e:"Taman sarjana menghindari penanaman yang terlalu simetris dan beraneka warna."},
+{q:"Kaligrafi dalam taman Cina digantung untuk...",o:["Hiasan saja","Memberikan kedalaman makna pada pemandangan","Menahan angin","Menyimpan air","Membuat bayangan"],a:1,e:"Kaligrafi digantung untuk memberikan kedalaman makna pada pemandangan."},
+{q:"Taman Cina berbeda dari taman Barok Eropa karena...",o:["Cina menggunakan geometri ketat","Cina meniru dan menghormati alam, Eropa menaklukkan alam","Cina lebih besar","Cina lebih kecil","Cina tidak menggunakan air"],a:1,e:"Cina berusaha meniru dan menghormati alam, sedangkan Barok Eropa berusaha menaklukkan alam."},
+{q:"Taman kekaisaran Cina menggali... dan menumpuknya menjadi bukit buatan",o:["Pasir","Danau buatan raksasa","Batu","Kayu","Logam"],a:1,e:"Taman kekaisaran melibatkan penggalian danau buatan raksasa dan penumpukan tanah galian menjadi bukit buatan."},
+{q:"Danau Kunming terletak di...",o:["Chengde Mountain Resort","Summer Palace (Yiheyuan)","Taman Suzhou","Taman Hangzhou","Taman Shanghai"],a:1,e:"Danau Kunming terletak di Summer Palace (Yiheyuan), Beijing."},
+{q:"Bukit Longevity (Wanshou Shan) terletak di...",o:["Chengde","Summer Palace (Yiheyuan)","Suzhou","Hangzhou","Shanghai"],a:1,e:"Bukit Longevity (Wanshou Shan) terletak di Summer Palace (Yiheyuan)."},
+{q:"Taman sarjana Cina dimiliki oleh...",o:["Kaisar","Pensiunan pejabat, penyair, filsuf, dan seniman","Pedagang","Petani","Tentara"],a:1,e:"Taman sarjana dimiliki oleh pensiunan pejabat pemerintah, penyair, filsuf, dan seniman."},
+{q:"Ilusi gunung besar dalam taman sarjana diciptakan dari...",o:["Tanah","Beberapa bongkah batu","Kayu","Beton","Besi"],a:1,e:"Arsitek lanskap menciptakan ilusi gunung besar hanya dari beberapa bongkah batu."},
+{q:"Ilusi samudra luas dalam taman sarjana diciptakan dari...",o:["Danau besar","Sebuah kolam kecil","Sungai","Laut","Waduk"],a:1,e:"Ilusi samudra luas diciptakan dari sebuah kolam kecil."},
+{q:"Paviliun dalam taman sarjana sering diberi...",o:["Nomor","Kaligrafi berisi puisi","Harga","Kode","Warna"],a:1,e:"Paviliun sering diberi kaligrafi berisi puisi yang mendeskripsikan suasana taman."},
+{q:"Kaligrafi dalam taman Cina mendeskripsikan suasana taman saat...",o:["Siang saja","Hujan, salju, atau bulan purnama","Malam saja","Pagi saja","Sore saja"],a:1,e:"Kaligrafi mendeskripsikan suasana taman saat hujan, salju, atau bulan purnama."},
+{q:"Batu Taihu dianggap sebagai... bumi",o:["Kulit","Kerangka","Daging","Darah","Jantung"],a:1,e:"Batu Taihu dianggap sebagai kerangka bumi."},
+{q:"Batu Taihu diposisikan secara dramatis sebagai...",o:["Lantai","Titik fokus (focal point)","Dinding","Atap","Pagar"],a:1,e:"Batu Taihu diposisikan sebagai titik fokus atau disusun meniru lanskap pegunungan."},
+{q:"Jembatan berkelok dalam taman Cina memaksa pengunjung melihat taman dari...",o:["Satu sudut saja","Berbagai sudut (perspektif dinamis)","Atas saja","Bawah saja","Jauh saja"],a:1,e:"Jembatan berkelok memaksa pengunjung melihat taman dari berbagai sudut."},
+{q:"Jalan berkelok membuat taman kecil terasa...",o:["Sangat sempit","Sangat luas","Sangat gelap","Sangat terang","Sangat panas"],a:1,e:"Jalan berkelok membuat taman kecil terasa sangat luas."},
+{q:"Jiejing adalah teknik tata ruang paling... dari Cina",o:["Sederhana","Jenius","Rumit","Mahal","Kuno"],a:1,e:"Jiejing adalah teknik tata ruang paling jenius dari Cina."},
+{q:"Dalam Jiejing, pemandangan luar diframing melalui...",o:["Jendela kaca","Moon Gate atau jendela bermotif kerawang","Pintu besi","Dinding batu","Pagar kayu"],a:1,e:"Pemandangan luar diframing melalui Moon Gate atau jendela bermotif kerawang."},
+{q:"Arsitektur dalam taman Cina tidak mendominasi taman, melainkan...",o:["Mengabaikan taman","Ditempatkan strategis di titik terbaik untuk mengamati alam","Menghancurkan taman","Menutupi taman","Menggantikan taman"],a:1,e:"Arsitektur ditempatkan strategis di titik terbaik untuk mengamati elemen alam pada musim tertentu."},
+{q:"Paviliun dalam taman Cina ditempatkan untuk mengamati elemen alam pada...",o:["Semua musim sekaligus","Musim tertentu (misalnya teratai di musim panas)","Musim dingin saja","Musim semi saja","Musim gugur saja"],a:1,e:"Paviliun ditempatkan untuk mengamati elemen alam pada musim tertentu, misalnya teratai di musim panas."},
+{q:"Feng Shui adalah metode... paling awal",o:["Arsitektur","Site analysis (analisis tapak)","Pertanian","Pertambangan","Perdagangan"],a:1,e:"Feng Shui adalah metode site analysis paling awal."},
+{q:"Dalam Feng Shui, bangunan menghadap... di bagian selatan",o:["Gunung","Air","Tembok","Hutan","Padang pasir"],a:1,e:"Dalam Feng Shui, bangunan menghadap air di bagian selatan."},
+{q:"Gunung/bukit di bagian utara dalam Feng Shui berfungsi untuk...",o:["Menahan angin dingin","Menahan air","Menahan panas","Menahan cahaya","Menahan suara"],a:0,e:"Gunung/bukit di utara menahan angin dingin."},
+{q:"Yin dalam lanskap Cina direpresentasikan oleh...",o:["Batu","Air (lembut, dinamis, mengalir)","Api","Tanah","Logam"],a:1,e:"Yin direpresentasikan oleh air yang lembut, dinamis, mengalir, horizontal."},
+{q:"Yang dalam lanskap Cina direpresentasikan oleh...",o:["Air","Batu/gunung (keras, statis, vertikal)","Api","Tanah","Kayu"],a:1,e:"Yang direpresentasikan oleh batu/gunung yang keras, statis, vertikal."},
+{q:"Taman kekaisaran Cina terletak di kawasan...",o:["Selatan","Utara (Beijing dan Chengde)","Barat","Timur","Pusat"],a:1,e:"Taman kekaisaran dibangun di kawasan utara (Beijing dan Chengde)."},
+{q:"Luas taman kekaisaran Cina mencapai...",o:["Puluhan meter persegi","Ratusan hingga ribuan hektar","Satu hektar","Sepuluh hektar","Lima hektar"],a:1,e:"Taman kekaisaran memiliki area seluas ratusan hingga ribuan hektar."},
+{q:"Tiga pulau di tengah danau taman kekaisaran merepresentasikan...",o:["Tiga kerajaan","Gunung Penglai","Tiga dewa","Tiga unsur","Tiga musim"],a:1,e:"Tiga pulau merepresentasikan Gunung Penglai, pulau mistis para dewa."},
+{q:"Kaisar-kaisar Cina terobsesi dengan...",o:["Perang","Keabadian","Perdagangan","Pertanian","Teknologi"],a:1,e:"Kaisar-kaisar Cina terobsesi dengan keabadian."},
+{q:"Delapan Dewa (Baxian) tinggal di...",o:["Gunung Meru","Gunung Penglai","Gunung Olympus","Gunung Fuji","Gunung Sinai"],a:1,e:"Delapan Dewa (Baxian) tinggal di Gunung Penglai."},
+{q:"Summer Palace memadukan bukit... dan danau...",o:["Merapi, Bengawan","Longevity (Wanshou Shan), Kunming","Tai, Huang","Fuji, Biwa","Olympus, Mediterranean"],a:1,e:"Summer Palace memadukan bukit Longevity (Wanshou Shan) dan danau Kunming."},
+{q:"Taman sarjana berkembang di kota...",o:["Beijing","Suzhou","Shanghai","Guangzhou","Chengdu"],a:1,e:"Taman sarjana berkembang pesat di Suzhou."},
+{q:"Suzhou terletak di wilayah...",o:["Utara Cina","Jiangnan (selatan)","Barat Cina","Timur laut","Pusat Cina"],a:1,e:"Suzhou terletak di wilayah Jiangnan (selatan Cina)."},
+{q:"Konsep Mikrokosmos berarti taman sarjana adalah...",o:["Taman besar","Miniatur alam semesta","Taman kosong","Taman tanpa batu","Taman tanpa air"],a:1,e:"Konsep Mikrokosmos: taman adalah miniatur alam semesta."},
+{q:"Batu Taihu terkikis oleh...",o:["Angin","Air secara alami","Api","Manusia","Hewan"],a:1,e:"Batu Taihu terkikis air secara alami sehingga memiliki lubang-lubang rumit."},
+{q:"Roh jahat dalam kepercayaan Cina hanya bisa bergerak dalam garis...",o:["Berkelok","Lurus","Melingkar","Spiral","Zig-zag"],a:1,e:"Roh jahat dipercaya hanya bisa bergerak dalam garis lurus."},
+{q:"Koridor berkelok dalam taman Cina berfungsi memperlambat langkah dan memaksa melihat dari...",o:["Satu sudut","Berbagai sudut (perspektif dinamis)","Atas","Bawah","Jauh"],a:1,e:"Koridor berkelok memaksa melihat dari berbagai sudut."},
+{q:"Jiejing menggunakan... untuk membingkai pemandangan luar",o:["Kaca","Moon Gate atau jendela kerawang","Beton","Baja","Plastik"],a:1,e:"Jiejing menggunakan Moon Gate atau jendela bermotif kerawang untuk membingkai pemandangan luar."},
+{q:"Pagoda di kejauhan yang terlihat dari dalam taman adalah contoh...",o:["Taman kering","Jiejing (Borrowed Scenery)","Taman formal","Taman natural","Taman minimalis"],a:1,e:"Meminjam pemandangan pagoda di kejauhan adalah contoh Jiejing."},
+{q:"Paviliun dalam taman Cina ditempatkan untuk mengamati teratai mekar di musim...",o:["Dingin","Panas (musim panas)","Gugur","Semi","Hujan"],a:1,e:"Paviliun khusus untuk melihat teratai mekar di musim panas."},
+{q:"Bayangan bulan di air diamati saat musim...",o:["Panas","Gugur (musim gugur)","Dingin","Semi","Hujan"],a:1,e:"Paviliun untuk mengamati bayangan bulan di air saat musim gugur."},
+{q:"Taman Cina menghindari penanaman yang terlalu...",o:["Alami","Simetris dan beraneka warna","Abstrak","Minimalis","Organik"],a:1,e:"Taman Cina menghindari penanaman yang terlalu simetris dan beraneka warna."},
+{q:"Taman sarjana Cina adalah karya...",o:["Seni lukis 2D","Sastra spasial (lukisan 3D)","Musik","Tarian","Sastra tulis"],a:1,e:"Taman sarjana adalah karya sastra spasial — lukisan 3D."},
+{q:"Taman kekaisaran Cina berfungsi sebagai tempat pelarian dari...",o:["Musim dingin","Urusan politik dan panasnya ibu kota","Perang","Kelaparan","Banjir"],a:1,e:"Taman kekaisaran berfungsi sebagai tempat pelarian kaisar dari urusan politik dan panasnya ibu kota."},
+{q:"Taman kekaisaran Cina melibatkan penggalian... buatan",o:["Gunung","Danau raksasa","Sungai","Lembah","Laut"],a:1,e:"Taman kekaisaran melibatkan penggalian danau buatan raksasa."},
+{q:"Tanah galian danau taman kekaisaran ditumpuk menjadi...",o:["Tembok","Bukit buatan","Jalan","Jembatan","Menara"],a:1,e:"Tanah galian danau ditumpuk menjadi bukit buatan."},
+{q:"Feng Shui memastikan sirkulasi... yang baik",o:["Udara","Qi (energi kehidupan)","Air saja","Angin saja","Cahaya"],a:1,e:"Feng Shui memastikan sirkulasi Qi (energi kehidupan) yang baik."},
+{q:"Taoisme mengajarkan manusia untuk hidup selaras dengan...",o:["Raja","Dao (jalan alam)","Negara","Militer","Ekonomi"],a:1,e:"Taoisme mengajarkan hidup selaras dengan Dao (jalan alam)."},
+{q:"Prinsip Yin dan Yang menciptakan keseimbangan antara unsur...",o:["Sama","Berlawanan","Serupa","Identik","Monoton"],a:1,e:"Yin dan Yang menciptakan keseimbangan antara unsur-unsur yang berlawanan."},
+{q:"Air dalam filosofi Yin bersifat...",o:["Keras dan statis","Lembut, dinamis, mengalir, horizontal","Kering dan panas","Padat dan berat","Gelap dan dingin"],a:1,e:"Air (Yin) bersifat lembut, dinamis, mengalir, horizontal."},
+{q:"Batu dalam filosofi Yang bersifat...",o:["Lembut dan mengalir","Keras, statis, vertikal","Cair dan panas","Gas dan ringan","Lunak dan fleksibel"],a:1,e:"Batu/gunung (Yang) bersifat keras, statis, vertikal."},
+{q:"Konfusianisme memberikan struktur... pada taman",o:["Ekonomi","Sosial dan hierarki","Politik","Militer","Teknologi"],a:1,e:"Konfusianisme memberikan struktur sosial dan hierarki pada elemen buatan manusia dalam taman."},
+{q:"Taman sarjana dimiliki oleh pensiunan...",o:["Tentara","Pejabat pemerintah, penyair, filsuf, seniman","Pedagang","Petani","Nelayan"],a:1,e:"Taman sarjana dimiliki oleh pensiunan pejabat, penyair, filsuf, dan seniman."},
+{q:"Batu Taihu diposisikan sebagai titik... taman",o:["Tepi","Fokus (focal point)","Belakang","Bawah","Atas"],a:1,e:"Batu Taihu diposisikan secara dramatis sebagai titik fokus."},
+{q:"Jalan berkelok dalam taman Cina juga dikenal sebagai jalur...",o:["Lurus","Zig-zag","Melingkar","Spiral","Horizontal"],a:1,e:"Jalan berkelok juga dikenal sebagai jalur zig-zag."},
+{q:"Perspektif dinamis dalam taman Cina berarti pengunjung melihat taman dari...",o:["Satu tempat","Berbagai sudut","Atas saja","Bawah saja","Jauh saja"],a:1,e:"Perspektif dinamis: pengunjung melihat taman dari berbagai sudut."},
+{q:"Jiejing menciptakan ilusi bahwa taman...",o:["Sangat kecil","Tanpa batas","Sangat gelap","Sangat terang","Sangat sempit"],a:1,e:"Jiejing menciptakan ilusi ruang tanpa batas pada tapak yang sempit."},
+{q:"Moon Gate berbentuk...",o:["Persegi","Bulan (lingkaran)","Segitiga","Segi enam","Segi delapan"],a:1,e:"Moon Gate berbentuk bulan (lingkaran)."},
+{q:"Taman-taman klasik Suzhou ditetapkan sebagai Situs Warisan Dunia UNESCO pada tahun...",o:["1990","1997","2005","2010","2015"],a:1,e:"Taman-taman klasik Suzhou ditetapkan sebagai Situs Warisan Dunia UNESCO pada 1997."},
+{q:"Taman sarjana Cina berbeda dengan taman barat yang berfokus pada...",o:["Batu","Bunga","Air","Pasir","Kayu"],a:1,e:"Taman barat berfokus pada bunga, sedangkan taman sarjana adalah karya sastra spasial."},
+{q:"Paviliun dalam taman Cina diberi nama...",o:["Numerik","Puitis","Teknis","Militer","Ekonomis"],a:1,e:"Paviliun sering diberi nama puitis."},
+{q:"Kaligrafi dalam taman Cina memberikan... pada pemandangan",o:["Kekacauan","Kedalaman makna","Kegelapan","Keterbatasan","Kesederhanaan"],a:1,e:"Kaligrafi memberikan kedalaman makna pada pemandangan."},
+{q:"Arsitektur dalam taman Cina berfungsi sebagai...",o:["Penguasa taman","Penikmat alam","Penghalang alam","Pengganti alam","Perusak alam"],a:1,e:"Arsitektur sebagai penikmat alam, ditempatkan strategis untuk mengamati elemen alam."},
+{q:"Taman Cina berusaha meniru alam, sedangkan taman Barok Eropa berusaha...",o:["Meniru alam juga","Menaklukkan alam","Mengabaikan alam","Menghancurkan alam","Mengisolasi alam"],a:1,e:"Taman Cina meniru alam, sedangkan Barok Eropa menaklukkan alam."},
+{q:"Tiga pilar filosofi utama lanskap Cina adalah...",o:["Hindu, Buddha, Islam","Taoisme, Feng Shui, Konfusianisme","Kristen, Islam, Yahudi","Shinto, Zen, Buddha","Romantisme, Barok, Renaisans"],a:1,e:"Tiga pilar filosofi utama: Taoisme, Feng Shui, dan Konfusianisme."},
+{q:"Taman kekaisaran Cina menampilkan formasi... di tengah danau",o:["Satu pulau","Tiga pulau","Lima pulau","Tujuh pulau","Sembilan pulau"],a:1,e:"Formasi lanskap kekaisaran menampilkan satu danau besar dengan tiga pulau di tengahnya."},
+{q:"Gunung Penglai dalam mitologi Cina adalah tempat tinggal...",o:["Manusia biasa","Para dewa (Delapan Dewa/Baxian)","Raja","Petani","Pedagang"],a:1,e:"Gunung Penglai adalah pulau mistis tempat tinggal para dewa (Baxian)."},
+{q:"Taman sarjana menghindari penanaman... beraneka warna",o:["Tidak","Terlalu simetris","Alami","Abstrak","Minimalis"],a:1,e:"Taman sarjana menghindari penanaman yang terlalu simetris dan beraneka warna."},
+{q:"Batu Taihu berasal dari dasar...",o:["Gunung Tai","Danau Tai","Sungai Tai","Laut Tai","Gua Tai"],a:1,e:"Batu Taihu berasal dari dasar Danau Tai."},
+{q:"Koridor berkelok dalam taman Cina memaksa pengunjung berjalan...",o:["Cepat","Lambat","Lari","Berhenti","Mundur"],a:1,e:"Koridor berkelok memperlambat langkah pengunjung."},
+{q:"Jiejing memungkinkan pemandangan... menjadi bagian taman",o:["Di dalam taman saja","Di luar tapak (pagoda, gunung)","Di bawah tanah","Di atas awan","Di balik tembok"],a:1,e:"Jiejing memungkinkan pemandangan di luar tapak menjadi bagian taman."},
+{q:"Moon Gate dan jendela kerawang berfungsi untuk...",o:["Menahan angin","Membingkai pemandangan luar","Menyimpan air","Menahan tanah","Menghalangi cahaya"],a:1,e:"Moon Gate dan jendela kerawang membingkai pemandangan luar seolah menjadi bagian taman."},
+{q:"Taman Cina memiliki tradisi lebih dari... tahun",o:["1.000","2.000","3.000","5.000","500"],a:2,e:"Lanskap Cina berkembang lebih dari 3.000 tahun."},
+{q:"Esensi lanskap Cina adalah menyatu dengan ritme... alam",o:["Fisik","Kosmis","Kimia","Biologis","Mekanis"],a:1,e:"Esensi lanskap Cina adalah menyatu dengan ritme kosmis alam."},
+{q:"Dao dalam Taoisme berarti...",o:["Raja","Jalan alam","Negara","Militer","Ekonomi"],a:1,e:"Dao berarti jalan alam."},
+{q:"Feng Shui berarti secara harfiah...",o:["Api dan Tanah","Angin dan Air","Matahari dan Bulan","Bumi dan Langit","Kayu dan Logam"],a:1,e:"Feng Shui secara harfiah berarti 'Angin dan Air'."},
+{q:"Qi dalam Feng Shui adalah energi...",o:["Listrik","Kehidupan","Nuklir","Termal","Magnetik"],a:1,e:"Qi adalah energi kehidupan."},
+{q:"Taman kekaisaran Cina berada di kawasan...",o:["Selatan","Utara (Beijing, Chengde)","Barat","Timur","Pusat"],a:1,e:"Taman kekaisaran berada di kawasan utara (Beijing dan Chengde)."},
+{q:"Summer Palace (Yiheyuan) berada di...",o:["Shanghai","Beijing","Suzhou","Guangzhou","Chengdu"],a:1,e:"Summer Palace (Yiheyuan) berada di Beijing."},
+{q:"Chengde Mountain Resort berfungsi sebagai tempat...",o:["Perang","Pelarian kaisar dari panasnya ibu kota","Perdagangan","Pertanian","Pendidikan"],a:1,e:"Chengde Mountain Resort sebagai tempat pelarian kaisar dari urusan politik dan panasnya ibu kota."},
+{q:"Tiga pulau di danau taman kekaisaran melambangkan...",o:["Tiga kerajaan","Gunung Penglai (pulau para dewa)","Tiga musim","Tiga unsur","Tiga warna"],a:1,e:"Tiga pulau melambangkan Gunung Penglai, pulau mistis para dewa."},
+{q:"Taman sarjana berkembang di wilayah...",o:["Utara","Jiangnan (selatan)","Barat","Timur laut","Pusat"],a:1,e:"Taman sarjana berkembang di wilayah Jiangnan (selatan), khususnya Suzhou."},
+{q:"Konsep Mikrokosmos menciptakan ilusi gunung besar dari...",o:["Tanah","Beberapa bongkah batu","Kayu","Beton","Besi"],a:1,e:"Ilusi gunung besar diciptakan dari beberapa bongkah batu."},
+{q:"Batu Taihu memiliki lubang-lubang karena terkikis...",o:["Angin","Air secara alami","Api","Manusia","Hewan"],a:1,e:"Batu Taihu terkikis air secara alami sehingga memiliki lubang-lubang rumit."}
+];
+
+// Bab 4: Sejarah Lanskap Jepang (100 soal)
+const bankBab4=[
+{q:"Lanskap Jepang pada awalnya sangat dipengaruhi oleh...",o:["Eropa","Cina","India","Persia","Mesir"],a:1,e:"Meskipun pada awalnya sangat dipengaruhi oleh Cina, lanskap Jepang berevolusi menjadi gaya yang sangat distingtif."},
+{q:"Lanskap Jepang berevolusi menjadi gaya yang...",o:["Realistis","Minimalis, abstrak, dan deeply spiritual","Geometris","Monumental","Dekoratif"],a:1,e:"Lanskap Jepang berevolusi menjadi minimalis, abstrak, dan deeply spiritual."},
+{q:"Jika Cina meniru alam menjadi miniatur realistis, Jepang memilih untuk...",o:["Menaklukkan alam","Mengekstrak esensi alam menjadi bentuk paling murni dan abstrak","Mengabaikan alam","Menghancurkan alam","Mengisolasi alam"],a:1,e:"Jepang memilih mengekstrak esensi alam menjadi bentuk yang paling murni dan abstrak."},
+{q:"Shinto adalah kepercayaan... Jepang",o:["Monoteisme","Animisme","Ateisme","Politeisme (Eropa)","Agnostisisme"],a:1,e:"Shinto adalah kepercayaan animisme yang memandang dewa/roh suci (Kami) bersemayam di elemen alam."},
+{q:"Kami dalam Shinto adalah...",o:["Raja","Dewa atau roh suci","Petani","Pedagang","Tentara"],a:1,e:"Kami adalah dewa atau roh suci dalam kepercayaan Shinto."},
+{q:"Kami bersemayam di elemen alam seperti...",o:["Gedung","Pohon besar, air terjun, atau batu unik (Iwakura)","Kendaraan","Senjata","Uang"],a:1,e:"Kami bersemayam di pohon besar, air terjun, atau batu yang unik (Iwakura)."},
+{q:"Iwakura adalah...",o:["Kuil","Batu yang unik dan dianggap sakral","Pohon","Air terjun","Sungai"],a:1,e:"Iwakura adalah batu yang unik dan dianggap sakral dalam Shinto."},
+{q:"Shimenawa dalam Shinto adalah...",o:["Kuil","Tali suci yang menandai ruang sakral","Pedang","Bendera","Lonceng"],a:1,e:"Shimenawa adalah tali suci yang menandai ruang sakral."},
+{q:"Era Heian berlangsung pada tahun...",o:["794–1185","1185–1573","1568–1868","1868–sekarang","538–794"],a:0,e:"Era Heian berlangsung dari 794 hingga 1185."},
+{q:"Chisen-shoyukan adalah taman...",o:["Kering","Kolam dan Pulau","Zen","Teh","Berjalan"],a:1,e:"Chisen-shoyukan adalah taman Kolam dan Pulau yang dimiliki kaum bangsawan pada Era Heian."},
+{q:"Taman Shinden-zukuri dirancang untuk dinikmati dari atas...",o:["Kuda","Perahu kecil","Gajah","Helikopter","Menara"],a:1,e:"Taman Shinden-zukuri dirancang untuk dinikmati dari atas perahu kecil sambil membaca puisi."},
+{q:"Taman Tanah Suci (Jodo) dipengaruhi oleh sekte Buddha...",o:["Zen","Tanah Suci","Shingon","Nichiren","Pure Land (sama dengan Tanah Suci)"],a:1,e:"Taman Tanah Suci dipengaruhi oleh sekte Buddha Tanah Suci (Jodo)."},
+{q:"Taman Jodo dirancang untuk menyerupai...",o:["Surga Zeus","Surga Buddha Amida di bumi","Neraka","Dunia fana saja","Gunung Olympus"],a:1,e:"Taman Jodo dirancang untuk menyerupai surga Buddha Amida di bumi."},
+{q:"Jembatan melengkung dalam taman Jodo melambangkan...",o:["Kekuatan","Penyeberangan dari dunia fana ke alam pencerahan","Keindahan","Kekayaan","Kekuasaan"],a:1,e:"Jembatan melengkung melambangkan penyeberangan dari dunia fana ke alam pencerahan."},
+{q:"Era Kamakura berlangsung dari tahun...",o:["794–1185","1185–1333","1333–1573","1568–1600","1603–1868"],a:1,e:"Era Kamakura berlangsung dari 1185 hingga 1333."},
+{q:"Era Muromachi berlangsung dari tahun...",o:["794–1185","1185–1333","1333–1573","1568–1600","1603–1868"],a:2,e:"Era Muromachi berlangsung dari 1333 hingga 1573."},
+{q:"Karesansui adalah...",o:["Taman kolam","Zen Dry Garden (Taman Kering)","Taman teh","Taman berjalan","Taman istana"],a:1,e:"Karesansui adalah Zen Dry Garden atau Taman Kering."},
+{q:"Karesansui tidak menggunakan...",o:["Batu","Air sama sekali","Pasir","Kerikil","Tanaman"],a:1,e:"Karesansui tidak menggunakan air sama sekali."},
+{q:"Pasir putih dalam Karesansui disapu (raked) membentuk pola...",o:["Kotak","Riak ombak (samudra)","Segitiga","Spiral","Garis lurus"],a:1,e:"Pasir putih disapu membentuk pola riak ombak, melambangkan samudra yang luas."},
+{q:"Susunan batu dalam Karesansui melambangkan...",o:["Kota","Pegunungan, pulau, atau air terjun kering","Kendaraan","Senjata","Uang"],a:1,e:"Susunan batu merepresentasikan pegunungan, pulau, atau air terjun kering."},
+{q:"Ryoan-ji terletak di...",o:["Tokyo","Kyoto","Osaka","Nara","Hiroshima"],a:1,e:"Ryoan-ji terletak di Kyoto."},
+{q:"Taman Ryoan-ji hanya berisi... batu di atas kerikil",o:["5","10","15","20","25"],a:2,e:"Taman Ryoan-ji hanya berisi 15 buah batu di atas kerikil."},
+{q:"Dari sudut manapun di Ryoan-ji, selalu ada... batu yang tersembunyi",o:["Semua","Satu","Lima","Sepuluh","Tidak ada"],a:1,e:"Dari sudut manapun, selalu ada satu batu yang tersembunyi, mengajarkan bahwa manusia tidak pernah bisa melihat keseluruhan kebenaran."},
+{q:"Era Azuchi-Momoyama berlangsung dari tahun...",o:["794–1185","1185–1573","1568–1600","1603–1868","1868–sekarang"],a:2,e:"Era Azuchi-Momoyama berlangsung dari 1568 hingga 1600."},
+{q:"Chanoyu adalah...",o:["Taman kering","Upacara Minum Teh","Taman kolam","Taman istana","Teh hijau"],a:1,e:"Chanoyu adalah Upacara Minum Teh yang disempurnakan oleh Sen no Rikyu."},
+{q:"Sen no Rikyu menyempurnakan...",o:["Taman kering","Upacara Minum Teh (Chanoyu)","Taman kolam","Arsitektur istana","Kaligrafi"],a:1,e:"Sen no Rikyu menyempurnakan Upacara Minum Teh (Chanoyu)."},
+{q:"Roji adalah...",o:["Taman kolam","Jalur Berembun (taman teh)","Taman kering","Taman istana","Taman kota"],a:1,e:"Roji adalah Jalur Berembun, taman teh yang berfungsi sebagai jalur transisi spiritual."},
+{q:"Roji dirancang sebagai jalur transisi spiritual menuju...",o:["Kuil","Chashitsu (ruang teh)","Istana","Pasar","Pelabuhan"],a:1,e:"Roji adalah jalur transisi spiritual menuju chashitsu (ruang teh)."},
+{q:"Tobi-ishi adalah...",o:["Lentera batu","Batu pijakan yang diatur jaraknya untuk memandu tempo langkah","Baskom air","Pagar bambu","Jembatan"],a:1,e:"Tobi-ishi adalah batu pijakan yang diatur jaraknya untuk memandu tempo langkah pengunjung."},
+{q:"Toro adalah...",o:["Batu pijakan","Lentera batu untuk penerangan remang-remang","Baskom air","Pagar bambu","Jembatan"],a:1,e:"Toro adalah lentera batu untuk penerangan remang-remang."},
+{q:"Tsukubai adalah...",o:["Batu pijakan","Lentera batu","Baskom batu berisi air untuk mencuci tangan dan mulut","Pagar bambu","Jembatan"],a:1,e:"Tsukubai adalah baskom batu berisi air di mana tamu berjongkok untuk mencuci tangan dan mulut."},
+{q:"Wabi-Sabi menghargai keindahan dalam...",o:["Kesempurnaan","Ketidaksempurnaan, kefanaan, dan hal-hal yang memudar","Kekayaan","Kekuasaan","Kecepatan"],a:1,e:"Wabi-Sabi menghargai keindahan dalam ketidaksempurnaan, kefanaan, dan hal-hal yang memudar seiring waktu."},
+{q:"Era Edo berlangsung dari tahun...",o:["794–1185","1185–1573","1568–1600","1603–1868","1868–sekarang"],a:3,e:"Era Edo berlangsung dari 1603 hingga 1868."},
+{q:"Kaiyu-shiki-teien adalah...",o:["Taman kering","Taman Berjalan/Strolling Garden","Taman teh","Taman kolam","Taman zen"],a:1,e:"Kaiyu-shiki-teien adalah Taman Berjalan/Strolling Garden."},
+{q:"Dalam taman berjalan, pengunjung harus...",o:["Duduk di satu tempat","Berjalan menyusuri rute yang berputar-putar","Berlari","Berhenti","Melompat"],a:1,e:"Pengunjung harus berjalan menyusuri jalan setapak yang berputar-putar."},
+{q:"Setiap belokan dalam taman berjalan membuka...",o:["Pemandangan yang sama","Sudut pandang baru yang mengejutkan","Kegelapan","Tembok","Pagar"],a:1,e:"Setiap belokan membuka sudut pandang baru yang mengejutkan."},
+{q:"Taman berjalan seolah-olah membuka...",o:["Buku","Gulungan lukisan tradisional lapis demi lapis","Pintu","Jendela","Kotak"],a:1,e:"Taman berjalan seolah-olah membuka gulungan lukisan tradisional lapis demi lapis."},
+{q:"Katsura Imperial Villa adalah contoh terbaik...",o:["Taman kering","Taman berjalan (Kaiyu-shiki-teien)","Taman teh","Taman zen","Taman kolam"],a:1,e:"Katsura Imperial Villa adalah contoh terbaik taman berjalan."},
+{q:"Ma dalam desain Jepang adalah...",o:["Benda","Ruang Negatif (area yang kosong)","Warna","Suara","Cahaya"],a:1,e:"Ma adalah ruang negatif — area yang kosong sama pentingnya dengan objek."},
+{q:"Ma memberikan... agar pikiran bisa bernapas",o:["Kekacauan","Jeda visual","Kegelapan","Kebisingan","Kepadatan"],a:1,e:"Ma memberikan jeda visual agar pikiran bisa bernapas."},
+{q:"Miegakure adalah prinsip...",o:["Menampilkan semua","Sembunyikan dan Ungkapkan","Menghancurkan","Membangun","Menjual"],a:1,e:"Miegakure adalah prinsip menyembunyikan sebagian pemandangan untuk memancing rasa penasaran."},
+{q:"Shakkei adalah konsep...",o:["Taman kering","Meminjam Pemandangan","Taman teh","Taman berjalan","Taman kolam"],a:1,e:"Shakkei adalah konsep meminjam pemandangan dari luar taman."},
+{q:"Shakkei sama dengan konsep... di Cina",o:["Ma","Jiejing (Borrowed Scenery)","Feng Shui","Wabi-Sabi","Miegakure"],a:1,e:"Shakkei sama dengan konsep Jiejing (Borrowed Scenery) di Cina."},
+{q:"Taman Jepang sering dirancang seolah-olah... di kejauhan adalah bagian taman",o:["Gedung","Pegunungan","Pabrik","Bandara","Stadion"],a:1,e:"Taman Jepang dirancang seolah-olah pegunungan di kejauhan adalah bagian taman."},
+{q:"Era Heian: ibu kota pindah ke...",o:["Tokyo","Kyoto (Heian-kyo)","Osaka","Nara","Hiroshima"],a:1,e:"Ketika ibu kota pindah ke Kyoto (Heian-kyo), kaum bangsawan mulai membangun lanskap formal."},
+{q:"Taman Shinden-zukuri memiliki kolam yang...",o:["Simetris","Asimetris dan sangat luas","Kecil","Kering","Tanpa air"],a:1,e:"Vila bangsawan menghadap kolam asimetris yang sangat luas."},
+{q:"Taman Jodo memiliki pulau suci di tengah kolam yang diakses melalui...",o:["Jalan lurus","Jembatan melengkung yang indah","Terowongan","Tangga","Lift"],a:1,e:"Pulau suci diakses melalui jembatan melengkung yang indah."},
+{q:"Kekuasaan pada Era Kamakura beralih dari bangsawan ke kelas...",o:["Petani","Samurai (militer)","Pedagang","Pelayar","Pengrajin"],a:1,e:"Kekuasaan beralih dari bangsawan ke tangan kelas militer (Samurai)."},
+{q:"Ajaran Buddha... mulai mendominasi pada Era Kamakura-Muromachi",o:["Tanah Suci","Zen","Shingon","Nichiren","Jodo Shin"],a:1,e:"Ajaran Buddha Zen mulai mendominasi pada Era Kamakura-Muromachi."},
+{q:"Pada Era Kamakura-Muromachi, lanskap berubah menjadi alat untuk...",o:["Berpesta","Meditasi yang keras dan disiplin","Perdagangan","Pertanian","Pertahanan"],a:1,e:"Lanskap berubah menjadi alat untuk meditasi yang keras dan disiplin."},
+{q:"Karesansui adalah pencapaian... tertinggi Jepang",o:["Arsitektur","Abstraksi spasial","Pertanian","Pertahanan","Perdagangan"],a:1,e:"Karesansui adalah pencapaian abstraksi spasial tertinggi Jepang."},
+{q:"Pasir dalam Karesansui diratakan dan disapu oleh...",o:["Turis","Para biksu","Pedagang","Petani","Tentara"],a:1,e:"Pasir disapu setiap hari oleh para biksu membentuk pola riak ombak."},
+{q:"Ryoan-ji dirancang dengan proporsi visual sedemikian rupa sehingga...",o:["Semua batu terlihat","Dari sudut manapun selalu ada satu batu tersembunyi","Tidak ada batu terlihat","Semua batu hilang","Batu berpindah tempat"],a:1,e:"Dari sudut manapun, selalu ada satu batu tersembunyi — mengajarkan bahwa manusia tidak bisa melihat keseluruhan kebenaran."},
+{q:"Era Azuchi-Momoyama melahirkan...",o:["Taman kering","Upacara Minum Teh (Chanoyu)","Taman kolam","Taman istana","Taman kota"],a:1,e:"Era Azuchi-Momoyama melahirkan Upacara Minum Teh (Chanoyu)."},
+{q:"Roji bukan tempat bersantai, melainkan jalur...",o:["Perdagangan","Transisi spiritual","Pertahanan","Pertanian","Olahraga"],a:1,e:"Roji adalah jalur transisi spiritual, bukan tempat bersantai."},
+{q:"Berjalan menyusuri Roji bertujuan untuk...",o:["Berolahraga","Membersihkan debu-debu duniawi sebelum memasuki ruang teh","Berburu","Berbelanja","Bertani"],a:1,e:"Berjalan di Roji bertujuan membersihkan debu-debu duniawi sebelum memasuki ruang teh."},
+{q:"Chashitsu adalah...",o:["Taman kering","Ruang teh yang sangat sederhana","Istana","Kuil","Pasar"],a:1,e:"Chashitsu adalah ruang teh yang sangat sederhana."},
+{q:"Di tsukubai, tamu harus... untuk mencuci tangan",o:["Berdiri","Berjongkok merendahkan diri","Duduk di kursi","Berbaring","Melompat"],a:1,e:"Di tsukubai, tamu harus berjongkok merendahkan diri untuk mencuci tangan dan mulut."},
+{q:"Wabi-Sabi merayakan keindahan dalam...",o:["Kesempurnaan dan kemewahan","Ketidaksempurnaan, kepolosan, dan kefanaan material","Kecepatan dan efisiensi","Kekuatan dan kekuasaan","Kekayaan dan kemakmuran"],a:1,e:"Wabi-Sabi merayakan keindahan dalam ketidaksempurnaan, kepolosan, dan kefanaan material."},
+{q:"Batu yang ditumbuhi... sangat dihargai dalam Wabi-Sabi",o:["Cat","Lumut","Emas","Perak","Berlian"],a:1,e:"Batu yang ditumbuhi lumut sangat dihargai dalam Wabi-Sabi."},
+{q:"Daun musim gugur yang... di atas batu pijakan dihargai dalam Wabi-Sabi",o:["Dibersihkan","Dibiarkan jatuh","Dibakar","Disimpan","Dijual"],a:1,e:"Daun musim gugur yang dibiarkan jatuh di atas batu pijakan dihargai dalam Wabi-Sabi."},
+{q:"Era Edo di bawah Keshogunan... membuat para daimyo wajib memiliki kediaman di Edo",o:["Meiji","Tokugawa","Ashikaga","Kamakura","Heian"],a:1,e:"Pada masa damai di bawah Keshogunan Tokugawa, para daimyo wajib memiliki kediaman di Edo (Tokyo)."},
+{q:"Daimyo adalah...",o:["Raja","Penguasa wilayah","Petani","Pedagang","Biksu"],a:1,e:"Daimyo adalah penguasa wilayah pada masa Keshogunan Tokugawa."},
+{q:"Edo adalah nama lama dari...",o:["Kyoto","Tokyo","Osaka","Nara","Hiroshima"],a:1,e:"Edo adalah nama lama dari Tokyo."},
+{q:"Taman Kaiyu-shiki-teien menggabungkan elemen...",o:["Hanya kolam","Taman Zen, taman teh, dan kolam","Hanya batu","Hanya pasir","Hanya air"],a:1,e:"Taman berjalan menggabungkan seluruh elemen: kolam Heian, batu Zen, dan taman teh."},
+{q:"Katsura Imperial Villa terletak di...",o:["Tokyo","Kyoto","Osaka","Nara","Hiroshima"],a:1,e:"Katsura Imperial Villa terletak di Kyoto."},
+{q:"Ma memberikan jeda... agar pikiran bisa bernapas",o:["Suara","Visual","Fisik","Waktu","Rasa"],a:1,e:"Ma memberikan jeda visual agar pikiran bisa bernapas."},
+{q:"Miegakure menyembunyikan pemandangan di balik...",o:["Gedung","Bukit kecil, rimbunan bambu, atau pagar bambu","Tembok beton","Pagar besi","Dinding kaca"],a:1,e:"Miegakure menyembunyikan pemandangan di balik bukit kecil, rimbunan bambu, atau pagar bambu."},
+{q:"Shakkei menciptakan ilusi ruang... pada tapak yang sempit",o:["Sempit","Tanpa batas","Gelap","Terang","Panas"],a:1,e:"Shakkei menciptakan ilusi ruang tanpa batas pada tapak yang sebenarnya sangat sempit."},
+{q:"Shinto memandang bahwa Kami bersemayam di...",o:["Gedung","Elemen alam: pohon besar, air terjun, batu unik","Kendaraan","Senjata","Uang"],a:1,e:"Shinto memandang Kami bersemayam di elemen alam seperti pohon besar, air terjun, atau batu unik."},
+{q:"Taman Shinden-zukuri dirancang untuk dinikmati sambil...",o:["Berlari","Membaca puisi, memainkan musik, menikmati pantulan bulan","Berburu","Bertani","Berdagang"],a:1,e:"Taman dinikmati dari perahu sambil membaca puisi, memainkan musik, atau menikmati pantulan bulan."},
+{q:"Taman Jodo memodelkan... di dunia fana",o:["Surga Zeus","Surga Barat Buddha Amida","Neraka","Dunia politik","Dunia ekonomi"],a:1,e:"Taman Jodo memodelkan 'Surga Barat' milik Buddha Amida di dunia fana."},
+{q:"Era Kamakura-Muromachi adalah era... bagi lanskap Jepang",o:["Stagnasi","Revolusioner","Kehancuran","Kemunduran","Kemerosotan"],a:1,e:"Era Kamakura-Muromachi adalah era revolusioner bagi lanskap Jepang."},
+{q:"Karesansui tidak menggunakan air, melainkan... untuk melambangkan samudra",o:["Tanah","Pasir putih/kerikil yang disapu","Batu saja","Kayu","Besi"],a:1,e:"Karesansui menggunakan pasir putih/kerikil yang disapu untuk melambangkan samudra."},
+{q:"Ryoan-ji mengajarkan bahwa manusia tidak pernah bisa melihat... secara utuh",o:["Taman","Keseluruhan kebenaran semesta","Gunung","Air","Batu"],a:1,e:"Ryoan-ji mengajarkan bahwa manusia tidak pernah bisa melihat keseluruhan kebenaran semesta secara utuh."},
+{q:"Chanoyu disempurnakan oleh...",o:["Made Wijaya","Sen no Rikyu","Thomas Karsten","Le Nôtre","Howard"],a:1,e:"Chanoyu disempurnakan oleh Sen no Rikyu."},
+{q:"Tobi-ishi diatur untuk memandu... langkah pengunjung",o:["Arah","Tempo","Kecepatan maksimum","Ketinggian","Berat"],a:1,e:"Tobi-ishi diatur jaraknya untuk memandu tempo langkah pengunjung."},
+{q:"Wabi-Sabi menghargai kayu pagar yang... secara alami",o:["Dicat baru","Menua","Dihancurkan","Diganti","Dibakar"],a:1,e:"Wabi-Sabi menghargai kayu pagar yang menua secara alami."},
+{q:"Kaiyu-shiki-teien dirancang sebagai...",o:["Tempat duduk","Rute perjalanan","Tempat tidur","Dapur","Garasi"],a:1,e:"Kaiyu-shiki-teien dirancang sebagai rute perjalanan."},
+{q:"Taman berjalan seolah-olah membuka gulungan lukisan... lapis demi lapis",o:["Modern","Tradisional","Abstrak","Digital","Futuristik"],a:1,e:"Seolah-olah membuka gulungan lukisan tradisional lapis demi lapis."},
+{q:"Area yang kosong dalam desain Jepang disebut...",o:["Ma","Qi","Dao","Feng","Shui"],a:0,e:"Ma adalah konsep ruang negatif dalam desain Jepang."},
+{q:"Miegakure memancing... pengunjung agar terus berjalan",o:["Kemarahan","Rasa penasaran","Ketakutan","Kekecewaan","Kebosanan"],a:1,e:"Miegakure memancing rasa penasaran pengunjung agar terus berjalan menjelajah."},
+{q:"Shakkei mirip dengan konsep... di Cina",o:["Ma","Jiejing","Feng Shui","Wabi-Sabi","Dao"],a:1,e:"Shakkei mirip dengan konsep Jiejing (Borrowed Scenery) di Cina."},
+{q:"Taman Jepang di Kyoto dirancang seolah-olah... adalah bagian taman",o:["Gedung modern","Pegunungan di kejauhan","Pabrik","Bandara","Stadion"],a:1,e:"Taman Jepang di Kyoto dirancang seolah-olah pegunungan di kejauhan adalah bagian taman."},
+{q:"Era Heian berlangsung tahun...",o:["794–1185","1185–1573","1568–1600","1603–1868","1868–sekarang"],a:0,e:"Era Heian: 794–1185."},
+{q:"Era Kamakura berlangsung tahun...",o:["794–1185","1185–1333","1333–1573","1568–1600","1603–1868"],a:1,e:"Era Kamakura: 1185–1333."},
+{q:"Era Muromachi berlangsung tahun...",o:["794–1185","1185–1333","1333–1573","1568–1600","1603–1868"],a:2,e:"Era Muromachi: 1333–1573."},
+{q:"Era Azuchi-Momoyama berlangsung tahun...",o:["794–1185","1185–1573","1568–1600","1603–1868","1868–sekarang"],a:2,e:"Era Azuchi-Momoyama: 1568–1600."},
+{q:"Era Edo berlangsung tahun...",o:["794–1185","1185–1573","1568–1600","1603–1868","1868–sekarang"],a:3,e:"Era Edo: 1603–1868."},
+{q:"Karesansui disebut juga...",o:["Taman kolam","Zen Dry Garden / Taman Kering","Taman teh","Taman berjalan","Taman istana"],a:1,e:"Karesansui disebut Zen Dry Garden atau Taman Kering."},
+{q:"Pasir dalam Karesansui disapu membentuk pola...",o:["Kotak","Riak ombak","Segitiga","Lingkaran","Garis lurus"],a:1,e:"Pasir disapu membentuk pola riak ombak."},
+{q:"Batu dalam Karesansui merepresentasikan...",o:["Kota","Pegunungan, pulau, atau air terjun kering","Kendaraan","Senjata","Uang"],a:1,e:"Batu merepresentasikan pegunungan, pulau, atau air terjun kering."},
+{q:"Ryoan-ji berisi... batu",o:["5","10","15","20","25"],a:2,e:"Ryoan-ji berisi 15 batu."},
+{q:"Sen no Rikyu menyempurnakan upacara...",o:["Tari","Minum Teh (Chanoyu)","Pedang","Kaligrafi","Musik"],a:1,e:"Sen no Rikyu menyempurnakan Upacara Minum Teh (Chanoyu)."},
+{q:"Roji berfungsi sebagai jalur menuju...",o:["Istana","Chashitsu (ruang teh)","Pasar","Pelabuhan","Kuil besar"],a:1,e:"Roji adalah jalur transisi spiritual menuju chashitsu."},
+{q:"Toro dalam taman teh adalah...",o:["Batu pijakan","Lentera batu","Baskom air","Pagar bambu","Jembatan"],a:1,e:"Toro adalah lentera batu untuk penerangan remang-remang."},
+{q:"Tsukubai dalam taman teh adalah...",o:["Batu pijakan","Lentera batu","Baskom batu berisi air","Pagar bambu","Jembatan"],a:2,e:"Tsukubai adalah baskom batu berisi air untuk mencuci tangan."},
+{q:"Wabi-Sabi menghargai keindahan dalam...",o:["Kesempurnaan","Ketidaksempurnaan dan kefanaan","Kekayaan","Kekuasaan","Kecepatan"],a:1,e:"Wabi-Sabi menghargai keindahan dalam ketidaksempurnaan dan kefanaan."},
+{q:"Kaiyu-shiki-teien disebut juga...",o:["Taman kering","Taman Berjalan/Strolling Garden","Taman teh","Taman zen","Taman kolam"],a:1,e:"Kaiyu-shiki-teien disebut Taman Berjalan atau Strolling Garden."},
+{q:"Katsura Imperial Villa adalah contoh...",o:["Taman kering","Taman berjalan terbaik","Taman teh","Taman zen","Taman kolam"],a:1,e:"Katsura Imperial Villa adalah contoh terbaik taman berjalan."},
+{q:"Ma dalam desain Jepang berarti...",o:["Benda","Ruang Negatif","Warna","Suara","Cahaya"],a:1,e:"Ma adalah ruang negatif — area kosong yang sama pentingnya dengan objek."},
+{q:"Miegakure berarti...",o:["Menampilkan semua","Sembunyikan dan Ungkapkan","Menghancurkan","Membangun","Menjual"],a:1,e:"Miegakure berarti sembunyikan dan ungkapkan."},
+{q:"Shakkei berarti...",o:["Taman kering","Meminjam Pemandangan","Taman teh","Taman berjalan","Taman kolam"],a:1,e:"Shakkei berarti meminjam pemandangan."}
+];
+
+// ==================== QUIZ ENGINE ====================
+let currentBank=[];
+let currentQuestions=[];
+let currentAnswers=[];
+let currentIndex=0;
+let userAnswers=[];
+let quizType='';
+let studentName='';
+let studentClass='';
+let quizStarted=false;
+
+function shuffleArray(arr){
+const a=[...arr];
+for(let i=a.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[a[i],a[j]]=[a[j],a[i]];
+}
+return a;
+}
+
+function getRandomQuestions(bank,count){
+const shuffled=shuffleArray(bank);
+return shuffled.slice(0,count);
+}
+
+function startQuiz(type){
+quizType=type;
+showPage('quiz');
+document.getElementById('quizForm').style.display='block';
+document.getElementById('quizForm2').style.display='block';
+document.getElementById('quizArea').style.display='none';
+document.getElementById('resultArea').style.display='none';
+document.getElementById('startQuizBtn').style.display='inline-flex';
+document.getElementById('studentName').value='';
+document.getElementById('studentClass').value='';
+quizStarted=false;
+}
+
+function beginQuiz(){
+studentName=document.getElementById('studentName').value.trim();
+studentClass=document.getElementById('studentClass').value.trim();
+if(!studentName||!studentClass){
+alert('Mohon isi Nama Siswa dan Kelas terlebih dahulu!');
+return;
+}
+quizStarted=true;
+document.getElementById('quizForm').style.display='none';
+document.getElementById('quizForm2').style.display='none';
+document.getElementById('startQuizBtn').style.display='none';
+document.getElementById('quizArea').style.display='block';
+document.getElementById('resultArea').style.display='none';
+
+// Select bank
+if(quizType==='bab1')currentBank=bankBab1;
+else if(quizType==='bab2')currentBank=bankBab2;
+else if(quizType==='bab3')currentBank=bankBab3;
+else if(quizType==='bab4')currentBank=bankBab4;
+else currentBank=[...bankBab1,...bankBab2,...bankBab3,...bankBab4];
+
+// Get 20 random questions
+const selected=getRandomQuestions(currentBank,20);
+currentQuestions=selected.map((q,i)=>{
+// Shuffle options
+const opts=q.o.map((o,j)=>({text:o,isCorrect:j===q.a}));
+const shuffled=shuffleArray(opts);
+return{
+question:q.q,
+options:shuffled.map(o=>o.text),
+correctIndex:shuffled.findIndex(o=>o.isCorrect),
+explanation:q.e
+};
+});
+currentAnswers=new Array(20).fill(-1);
+currentIndex=0;
+showQuestion();
+}
+
+function showQuestion(){
+const q=currentQuestions[currentIndex];
+const total=currentQuestions.length;
+const titleMap={bab1:'Latihan Bab 1 — Sejarah Lanskap Indonesia',bab2:'Latihan Bab 2 — Sejarah Lanskap Eropa',bab3:'Latihan Bab 3 — Sejarah Lanskap Cina',bab4:'Latihan Bab 4 — Sejarah Lanskap Jepang',final:'Latihan Akhir — Semua Bab'};
+document.getElementById('quizTitle').textContent=titleMap[quizType]||'Latihan Soal';
+document.getElementById('quizCounter').textContent=`Soal ${currentIndex+1} dari ${total}`;
+document.getElementById('progressBar').style.width=((currentIndex+1)/total*100)+'%';
+document.getElementById('quizQuestion').innerHTML=`<span class="quiz-num">${currentIndex+1}</span>${q.question}`;
+
+let optsHtml='';
+const letters=['A','B','C','D','E'];
+q.options.forEach((opt,i)=>{
+const selected=currentAnswers[currentIndex]===i?'selected':'';
+optsHtml+=`<div class="quiz-option ${selected}" onclick="selectOption(${i})">
+<span class="opt-letter">${letters[i]}</span><span>${opt}</span></div>`;
+});
+document.getElementById('quizOptions').innerHTML=optsHtml;
+
+document.getElementById('prevBtn').disabled=currentIndex===0;
+if(currentIndex===total-1){
+document.getElementById('nextBtn').style.display='none';
+document.getElementById('submitBtn').style.display='inline-flex';
+}else{
+document.getElementById('nextBtn').style.display='inline-flex';
+document.getElementById('submitBtn').style.display='none';
+}
+}
+
+function selectOption(idx){
+currentAnswers[currentIndex]=idx;
+const opts=document.querySelectorAll('.quiz-option');
+opts.forEach((o,i)=>{
+o.classList.toggle('selected',i===idx);
+});
+}
+
+function nextQuestion(){
+if(currentAnswers[currentIndex]===-1){
+alert('Silakan pilih jawaban terlebih dahulu!');
+return;
+}
+if(currentIndex<currentQuestions.length-1){
+currentIndex++;
+showQuestion();
+window.scrollTo({top:document.getElementById('quizArea').offsetTop-80,behavior:'smooth'});
+}
+}
+
+function prevQuestion(){
+if(currentIndex>0){
+currentIndex--;
+showQuestion();
+window.scrollTo({top:document.getElementById('quizArea').offsetTop-80,behavior:'smooth'});
+}
+}
+
+function submitQuiz(){
+const unanswered=currentAnswers.filter(a=>a===-1).length;
+if(unanswered>0){
+if(!confirm(`Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin melihat hasil?`))return;
+}
+showResults();
+}
+
+function showResults(){
+document.getElementById('quizArea').style.display='none';
+document.getElementById('resultArea').style.display='block';
+
+let correct=0;
+currentQuestions.forEach((q,i)=>{
+if(currentAnswers[i]===q.correctIndex)correct++;
+});
+const total=currentQuestions.length;
+const score=Math.round(correct/total*100);
+
+let badge='',badgeClass='';
+if(score>=90){badge='Luar Biasa!';badgeClass='badge-excellent';}
+else if(score>=75){badge='Baik';badgeClass='badge-good';}
+else if(score>=60){badge='Cukup';badgeClass='badge-average';}
+else{badge='Perlu Belajar Lagi';badgeClass='badge-poor';}
+
+let pembahasanHtml='';
+currentQuestions.forEach((q,i)=>{
+const isCorrect=currentAnswers[i]===q.correctIndex;
+const cls=isCorrect?'correct-item':'wrong-item';
+const letters=['A','B','C','D','E'];
+pembahasanHtml+=`<div class="pembahasan-item ${cls}">
+<div class="pembahasan-q">${i+1}. ${q.question}</div>
+<div class="pembahasan-a">
+${isCorrect?'<span style="color:#059669;">✓ Jawaban Anda Benar</span>':'<span style="color:#dc2626;">✗ Jawaban Anda: '+letters[currentAnswers[i]]+' — '+q.options[currentAnswers[i]]+'</span>'}
+<br><span>Jawaban Benar: ${letters[q.correctIndex]} — ${q.options[q.correctIndex]}</span>
+<br><span>Pembahasan:</span> ${q.explanation}
+</div></div>`;
+});
+
+const titleMap={bab1:'Bab 1 — Sejarah Lanskap Indonesia',bab2:'Bab 2 — Sejarah Lanskap Eropa',bab3:'Bab 3 — Sejarah Lanskap Cina',bab4:'Bab 4 — Sejarah Lanskap Jepang',final:'Latihan Akhir — Semua Bab'};
+
+document.getElementById('resultArea').innerHTML=`
+<div class="card result-box">
+<h2 style="justify-content:center;"> Hasil Latihan</h2>
+<p style="color:var(--text2);margin-bottom:1rem;">${titleMap[quizType]}</p>
+<div class="result-details">
+<div class="result-row"><span>Nama Siswa</span><strong>${studentName}</strong></div>
+<div class="result-row"><span>Kelas</span><strong>${studentClass}</strong></div>
+<div class="result-row"><span>Soal Benar</span><strong>${correct} / ${total}</strong></div>
+<div class="result-row"><span>Nilai</span><strong style="color:var(--primary);font-size:1.2rem;">${score}</strong></div>
+<div class="result-row"><span>Keterangan</span><span class="result-badge ${badgeClass}">${badge}</span></div>
+</div>
+<div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
+<button class="btn btn-success" onclick="sendToSpreadsheet(${score})">📤 Kirim Nilai</button>
+<button class="btn btn-primary" onclick="retryQuiz()">🔄 Coba Lagi</button>
+</div>
+</div>
+<div class="card">
+<h2>📝 Pembahasan Soal</h2>
+${pembahasanHtml}
+</div>`;
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function sendToSpreadsheet(score){
+document.getElementById('modalTitle').textContent='Kirim Nilai';
+document.getElementById('modalMsg').textContent=`Kirim nilai ${score} untuk ${studentName} (${studentClass}) ke spreadsheet?`;
+document.getElementById('modalOverlay').classList.add('show');
+document.getElementById('modalConfirmBtn').onclick=function(){
+const scriptUrl='https://script.google.com/macros/s/AKfycbxXl8Yp6DFLXJ145dk3hDEORBXU8lr8qc7iZCIJfbtypthnu1e40KCqAjKRgLbLcVXe/exec';
+const data={name:studentName,class:studentClass,score:score,type:quizType,date:new Date().toLocaleString('id-ID')};
+fetch(scriptUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+.then(()=>{alert('✅ Nilai berhasil dikirim ke spreadsheet!');closeModal();})
+.catch(()=>{alert('⚠️ Gagal mengirim nilai. Pastikan koneksi internet stabil.');closeModal();});
+};
+}
+
+function closeModal(){document.getElementById('modalOverlay').classList.remove('show');}
+
+function retryQuiz(){
+startQuiz(quizType);
+}
+
+function exitQuiz(){
+showPage('latihan');
+}
+</script>
+</body>
+</html>
+
