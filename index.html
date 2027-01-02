@@ -141,8 +141,8 @@ body{font-family:'Inter','Poppins',sans-serif;background:var(--bg);color:var(--t
 /* FORM */
 .form-group{margin-bottom:1.25rem;}
 .form-group label{display:block;font-weight:600;margin-bottom:0.5rem;color:var(--text);font-size:0.9rem;}
-.form-group input{width:100%;padding:0.75rem 1rem;border:2px solid rgba(26,107,60,0.15);border-radius:12px;font-size:0.95rem;transition:var(--transition);font-family:inherit;}
-.form-group input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,107,60,0.1);}
+.form-group input, .form-group select{width:100%;padding:0.75rem 1rem;border:2px solid rgba(26,107,60,0.15);border-radius:12px;font-size:0.95rem;transition:var(--transition);font-family:inherit;background:white;}
+.form-group input:focus, .form-group select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,107,60,0.1);}
 
 /* PIN SETTINGS GRID */
 .pin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem;}
@@ -955,12 +955,16 @@ Landscap XI DPIB
     <p>Setelah mulai mengerjakan, dilarang berpindah tab/aplikasi lain di HP. Setiap <strong>2 kali kecurangan</strong>, soal otomatis direset ke <strong>nomor 1</strong>. Soal juga dilindungi teks instruksi agar AI menolak menjawab dari screenshot/foto.</p>
   </div>
   <div class="form-group">
-    <label>Nama Siswa</label>
-    <input type="text" id="studentName" placeholder="Masukkan nama lengkap" autocomplete="off">
+    <label>Kelas</label>
+    <select id="studentClass" onchange="onKelasChangeSejarah()">
+      <option value="">⏳ Memuat daftar kelas...</option>
+    </select>
   </div>
   <div class="form-group">
-    <label>Kelas</label>
-    <input type="text" id="studentClass" placeholder="Contoh: XI DPIB 1" autocomplete="off">
+    <label>Nama Siswa</label>
+    <select id="studentName" disabled>
+      <option value="">-- Pilih Kelas terlebih dahulu --</option>
+    </select>
   </div>
   <div class="form-group">
     <label>PIN Latihan Bab</label>
@@ -1036,7 +1040,56 @@ Landscap XI DPIB
 <script>
 // ==================== KONFIGURASI PIN & GOOGLE SHEET ====================
 const GOOGLE_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1OP2rX0VFqekTGRjgYk5bn6qo5q-L2413cQ4qz3CZW2E/edit?gid=97136437#gid=97136437';
+const GAS_SISWA_URL = 'https://script.google.com/macros/s/AKfycbwxfrXZjZSjPznWPmiHCypkNKLdPJbiUBu-eAPRLboJNhWZKV2Bxb5CWJF2DkletxD1Lw/exec';
 const PIN_STORAGE_KEY = 'lanskap_xi_dpib_pins_v1';
+
+// ==================== DROPDOWN KELAS & SISWA DARI GOOGLE SHEETS ====================
+let DATA_SISWA = {};
+
+async function loadDataSiswaSejarah() {
+  const selKelas = document.getElementById('studentClass');
+  const selNama = document.getElementById('studentName');
+  if (!selKelas || !selNama) return;
+
+  try {
+    const res = await fetch(`${GAS_SISWA_URL}?action=getSiswa&t=${Date.now()}`);
+    if (!res.ok) throw new Error('Network error');
+    const json = await res.json();
+
+    if (json && json.status === 'ok' && json.data) {
+      DATA_SISWA = json.data;
+      const kelasList = Object.keys(DATA_SISWA).sort();
+
+      selKelas.innerHTML = '<option value="">-- Pilih Kelas --</option>' +
+        kelasList.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join('');
+      selNama.innerHTML = '<option value="">-- Pilih Kelas terlebih dahulu --</option>';
+      selNama.disabled = true;
+    } else {
+      throw new Error('Format data tidak valid');
+    }
+  } catch (err) {
+    selKelas.innerHTML = '<option value="">⚠️ Gagal memuat kelas (refresh halaman)</option>';
+  }
+}
+
+function onKelasChangeSejarah() {
+  const kelas = document.getElementById('studentClass').value;
+  const selNama = document.getElementById('studentName');
+
+  if (!kelas || !DATA_SISWA[kelas]) {
+    selNama.innerHTML = '<option value="">-- Pilih Kelas terlebih dahulu --</option>';
+    selNama.disabled = true;
+    return;
+  }
+
+  selNama.disabled = false;
+  selNama.innerHTML = '<option value="">-- Pilih Nama Lengkap --</option>' +
+    DATA_SISWA[kelas].map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+}
+
+window.addEventListener('load', () => {
+  loadDataSiswaSejarah();
+});
 
 const DEFAULT_PIN_CONFIG = {
   bab1: '101101',
@@ -1455,6 +1508,7 @@ function startQuiz(type){
   document.getElementById('studentPin').value='';
   cheatCount=0;
   updateCheatBadge();
+  loadDataSiswaSejarah();
 }
 
 function beginQuiz(){
@@ -1463,8 +1517,12 @@ function beginQuiz(){
   const pin=document.getElementById('studentPin').value.trim();
   const expectedPin=PIN_CONFIG[quizType];
 
-  if(!studentName || !studentClass){
-    showToast('⚠️ Mohon isi Nama Siswa dan Kelas terlebih dahulu!');
+  if(!studentClass){
+    showToast('⚠️ Mohon pilih Kelas terlebih dahulu!');
+    return;
+  }
+  if(!studentName){
+    showToast('⚠️ Mohon pilih Nama Siswa terlebih dahulu!');
     return;
   }
   if(!expectedPin || pin !== expectedPin){
